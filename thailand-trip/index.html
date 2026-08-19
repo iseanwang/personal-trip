@@ -1,0 +1,2708 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><style>/*! tailwindcss v4.2.1 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --spacing: 0.25rem;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html,
+  :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b,
+  strong {
+    font-weight: bolder;
+  }
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub,
+  sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol,
+  ul,
+  menu {
+    list-style: none;
+  }
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
+    display: block;
+    vertical-align: middle;
+  }
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+  button,
+  input,
+  select,
+  optgroup,
+  textarea,
+  ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or
+    (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit,
+  ::-webkit-datetime-edit-year-field,
+  ::-webkit-datetime-edit-month-field,
+  ::-webkit-datetime-edit-day-field,
+  ::-webkit-datetime-edit-hour-field,
+  ::-webkit-datetime-edit-minute-field,
+  ::-webkit-datetime-edit-second-field,
+  ::-webkit-datetime-edit-millisecond-field,
+  ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button,
+  input:where([type="button"], [type="reset"], [type="submit"]),
+  ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button,
+  ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .relative {
+    position: relative;
+  }
+  .start {
+    inset-inline-start: var(--spacing);
+  }
+  .flex {
+    display: flex;
+  }
+  .inline {
+    display: inline;
+  }
+  .table {
+    display: table;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .resize {
+    resize: both;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .text-wrap {
+    text-wrap: wrap;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+}
+:root {
+  --paper: #f7f3ea;
+  --paper-deep: #efe9dc;
+  --card: #fffdf8;
+  --ink: #3d493f;
+  --muted: #7b8179;
+  --line: rgba(65, 78, 68, 0.17);
+  --sage: #b8cab8;
+  --sage-soft: #e7eee4;
+  --sage-deep: #6f8e76;
+  --sea: #acd2d5;
+  --sea-soft: #e4f0f0;
+  --peach: #eab6a1;
+  --peach-soft: #f5dfd4;
+  --sand: #eadfbd;
+  --yellow: #f2e8b9;
+  --shadow: 0 18px 60px rgba(57, 68, 58, 0.09);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: radial-gradient(circle at 8% 4%, rgba(184, 202, 184, .22), transparent 23rem),
+    radial-gradient(circle at 94% 23%, rgba(172, 210, 213, .2), transparent 25rem),
+    var(--paper);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+button, input {
+  font: inherit;
+}
+button {
+  color: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+p {
+  text-wrap: pretty;
+}
+.hero {
+  padding: 0 5vw 28px;
+}
+.nav {
+  width: min(1180px, 100%);
+  min-height: 78px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.navLinks {
+  display: flex;
+  gap: 8px;
+}
+.navLinks a {
+  padding: 9px 13px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  transition: background .2s, color .2s;
+}
+.navLinks a:hover {
+  color: var(--ink);
+  background: rgba(255,255,255,.72);
+}
+.heroGrid {
+  width: min(1180px, 100%);
+  min-height: 610px;
+  margin: 0 auto;
+  padding: clamp(30px, 5vw, 70px);
+  display: grid;
+  grid-template-columns: 1.02fr .98fr;
+  align-items: center;
+  gap: clamp(35px, 7vw, 90px);
+  border: 1px solid rgba(65,78,68,.12);
+  border-radius: 34px;
+  background: rgba(255,253,248,.88);
+  box-shadow: var(--shadow);
+}
+.heroContent {
+  position: relative;
+  z-index: 2;
+}
+.eyebrow, .sectionNo {
+  margin: 0;
+  color: var(--sage-deep);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+h1, h2 {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-weight: 600;
+}
+h1 {
+  margin: 20px 0 24px;
+  color: #465047;
+  font-size: clamp(52px, 6.4vw, 88px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+h1 em {
+  color: var(--sage-deep);
+  font-family: "STKaiti", "KaiTi", serif;
+  font-style: normal;
+  font-weight: 500;
+}
+.heroIntro {
+  max-width: 550px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.primaryButton, .ghostButton {
+  min-height: 47px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform .2s, box-shadow .2s;
+}
+.primaryButton {
+  gap: 34px;
+  border: 1px solid var(--sage-deep);
+  background: var(--sage-deep);
+  color: white;
+  box-shadow: 0 8px 24px rgba(74,104,81,.18);
+}
+.ghostButton {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+.primaryButton:hover, .ghostButton:hover {
+  transform: translateY(-2px);
+}
+.heroPhoto {
+  position: relative;
+  margin: 0;
+  padding: 15px 15px 21px;
+  border: 1px solid rgba(65,78,68,.13);
+  background: #fff;
+  box-shadow: 0 22px 55px rgba(60,72,61,.16);
+  transform: rotate(2.2deg);
+}
+.photoImage {
+  aspect-ratio: .84;
+  background: #718a7e url("https://images.unsplash.com/photo-1644027612496-93dfa3d6a3ae?auto=format&fit=crop&w=1400&q=86") center / cover no-repeat;
+}
+.heroPhoto figcaption {
+  padding: 16px 4px 0;
+  color: #767c74;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 15px;
+  text-align: center;
+}
+.photoTape {
+  position: absolute;
+  z-index: 2;
+  top: -17px;
+  left: 50%;
+  width: 110px;
+  height: 34px;
+  background: rgba(239,221,171,.76);
+  transform: translateX(-50%) rotate(-3deg);
+  box-shadow: 0 2px 4px rgba(80,70,45,.05);
+}
+.tripFacts {
+  width: min(940px, calc(100% - 30px));
+  margin: -32px auto 0;
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--line);
+  box-shadow: 0 13px 38px rgba(57,68,58,.08);
+}
+.tripFacts div {
+  padding: 18px 24px;
+  background: rgba(255,253,248,.98);
+}
+.tripFacts span, .tripFacts strong {
+  display: block;
+}
+.tripFacts span {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.tripFacts strong {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 16px;
+}
+.statusStrip {
+  width: min(940px, calc(100% - 10vw));
+  margin: 24px auto 0;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 20px;
+  align-items: start;
+  border: 1px dashed rgba(127,111,59,.35);
+  border-radius: 13px;
+  background: rgba(242,232,185,.52);
+  transform: rotate(-.25deg);
+}
+.statusStrip span {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-weight: 700;
+}
+.statusStrip p {
+  margin: 0;
+  color: #77745f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.section {
+  width: min(1240px, calc(100% - 10vw));
+  margin: 72px auto 0;
+  padding: clamp(58px, 7vw, 92px) clamp(22px, 5vw, 64px);
+}
+.sectionHead {
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  align-items: end;
+  gap: 8vw;
+  margin-bottom: 42px;
+}
+h2 {
+  margin: 12px 0 0;
+  color: #465047;
+  font-size: clamp(40px, 4.9vw, 68px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.sectionLead {
+  max-width: 580px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.routeSection {
+  padding-left: 0;
+  padding-right: 0;
+}
+.routeSection .sectionHead {
+  padding: 0 clamp(22px, 5vw, 64px);
+}
+.routeLine {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding: 10px 0 24px;
+}
+.routeLine::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 46px;
+  border-top: 2px dashed #c9d2c8;
+}
+.routeLine article {
+  position: relative;
+  min-height: 205px;
+  padding: 24px 21px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 8px 25px rgba(57,68,58,.055);
+  transition: transform .2s, box-shadow .2s;
+}
+.routeLine article:nth-child(2) {
+  transform: rotate(-.8deg);
+}
+.routeLine article:nth-child(3) {
+  transform: rotate(.65deg);
+}
+.routeLine article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(57,68,58,.1);
+}
+.routeLine article.active {
+  background: var(--sage-soft);
+}
+.routeLine article > span {
+  position: relative;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  display: inline-grid;
+  place-items: center;
+  border: 5px solid var(--paper);
+  border-radius: 50%;
+  background: var(--sage);
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 13px;
+}
+.routeLine article:nth-child(2) > span {
+  background: var(--sand);
+  color: var(--ink);
+}
+.routeLine article:nth-child(3) > span {
+  background: var(--sea);
+}
+.routeLine article:nth-child(4) > span {
+  background: var(--peach);
+}
+.routeLine p {
+  margin: 36px 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.routeLine h3 {
+  margin: 0 0 8px;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 20px;
+}
+.routeLine small {
+  color: var(--muted);
+}
+.routeNote {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 10px;
+}
+.routeNote > * {
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.64);
+  color: var(--muted);
+  font-size: 11px;
+}
+.routeNote strong {
+  color: var(--ink);
+  background: var(--yellow);
+}
+.flightsSection {
+  border-radius: 30px;
+  background: rgba(231,238,228,.8);
+  box-shadow: inset 0 0 0 1px rgba(65,78,68,.08);
+}
+.selectionSummary {
+  position: relative;
+  align-self: end;
+  padding: 20px 22px 19px;
+  border: 1px dashed rgba(65,78,68,.25);
+  background: rgba(255,253,248,.82);
+  box-shadow: 0 9px 25px rgba(57,68,58,.05);
+  transform: rotate(.6deg);
+}
+.selectionSummary::before {
+  content: "";
+  position: absolute;
+  width: 54px;
+  height: 19px;
+  top: -11px;
+  left: 22px;
+  background: rgba(234,182,161,.58);
+  transform: rotate(-5deg);
+}
+.selectionSummary span, .selectionSummary strong {
+  display: block;
+}
+.selectionSummary span {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.selectionSummary strong {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.selectionSummary i {
+  display: block;
+  margin: 2px 0;
+  color: var(--peach);
+  font-style: normal;
+}
+.flightGroup {
+  margin-top: 48px;
+}
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 16px;
+}
+.groupTitle > span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--sage-deep);
+  box-shadow: 0 4px 13px rgba(57,68,58,.06);
+  font-family: Georgia, serif;
+}
+.groupTitle h3, .groupTitle p {
+  margin: 0;
+}
+.groupTitle h3 {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 19px;
+}
+.groupTitle p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.flightGrid {
+  display: grid;
+  gap: 14px;
+}
+.flightGrid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.flightGrid.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+.flightCard {
+  position: relative;
+  min-height: 355px;
+  padding: 23px;
+  text-align: left;
+  border: 1px solid rgba(65,78,68,.14);
+  border-radius: 18px;
+  background: rgba(255,253,248,.84);
+  cursor: pointer;
+  box-shadow: 0 7px 21px rgba(57,68,58,.045);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.flightCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 28px rgba(57,68,58,.09);
+}
+.flightCard.selected {
+  border: 2px solid var(--sage-deep);
+  background: var(--card);
+  box-shadow: 0 12px 35px rgba(79,110,86,.12);
+}
+.flightTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+.flightTop b {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--peach-soft);
+  color: #805c4e;
+  font-size: 10px;
+  font-weight: 700;
+}
+.flightTime {
+  display: block;
+  margin: 38px 0 13px;
+  color: #4b5b4f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 2.7vw, 38px);
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+.flightCard h4 {
+  margin: 0;
+  font-size: 16px;
+}
+.flightCard p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+.flightCard .routeCode {
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+  color: var(--sage-deep);
+}
+.selectMark {
+  position: absolute;
+  right: 23px;
+  bottom: 20px;
+  color: var(--sage-deep);
+  font-size: 11px;
+  font-weight: 700;
+}
+.verifyCallout {
+  margin-top: 24px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 18px;
+  border-radius: 15px;
+  background: var(--yellow);
+}
+.verifyCallout strong {
+  font-family: "STKaiti", "KaiTi", serif;
+}
+.verifyCallout p {
+  margin: 0;
+  color: #77745f;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.scheduleSection {
+  padding-left: 0;
+  padding-right: 0;
+}
+.scheduleSection .sectionHead {
+  padding: 0 clamp(22px, 5vw, 64px);
+}
+.gantt {
+  overflow: hidden;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255,253,248,.72);
+  box-shadow: 0 9px 28px rgba(57,68,58,.045);
+}
+.ganttDates, .ganttRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 130px repeat(8, 1fr);
+  min-width: 810px;
+}
+.ganttDates > *, .ganttRow > strong {
+  padding: 11px;
+  border-right: 1px dashed var(--line);
+  font-size: 10px;
+}
+.ganttDates {
+  border-bottom: 1px solid var(--line);
+}
+.ganttDates span {
+  font-weight: 700;
+}
+.ganttDates b {
+  color: var(--muted);
+  text-align: center;
+}
+.ganttRow {
+  min-height: 51px;
+  align-items: stretch;
+  border-bottom: 1px dashed var(--line);
+}
+.ganttRow:last-child {
+  border-bottom: 0;
+}
+.ganttRow > strong {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+}
+.bar, .sea {
+  margin: 8px 5px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+}
+.city1 {
+  grid-column: 2 / span 2;
+  grid-row: 1;
+  background: var(--sage);
+}
+.city2 {
+  grid-column: 4 / span 2;
+  grid-row: 1;
+  background: var(--sand);
+}
+.city3 {
+  grid-column: 6 / span 2;
+  grid-row: 1;
+  background: var(--sea);
+}
+.city4 {
+  grid-column: 8 / span 1;
+  grid-row: 1;
+  background: var(--peach);
+}
+.dot {
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--card);
+  outline: 1px solid var(--peach);
+  border-radius: 50%;
+  background: var(--peach);
+}
+.d1 {
+  grid-column: 2;
+}
+.d3 {
+  grid-column: 4;
+}
+.d5 {
+  grid-column: 6;
+}
+.d7 {
+  grid-column: 8;
+}
+.d8 {
+  grid-column: 9;
+}
+.sea {
+  background: var(--sea);
+}
+.s4 {
+  grid-column: 5;
+}
+.s6 {
+  grid-column: 7;
+}
+.dayList {
+  margin-top: 54px;
+  padding: 0 clamp(22px, 5vw, 64px);
+}
+.dayCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  padding: 0 0 28px;
+}
+.dayCard::before {
+  content: "";
+  position: absolute;
+  top: 69px;
+  bottom: -2px;
+  left: 59px;
+  border-left: 2px dotted #c7d1c6;
+}
+.dayCard:last-child::before {
+  display: none;
+}
+.dayDate {
+  position: relative;
+  z-index: 2;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 7px solid var(--paper);
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(57,68,58,.09);
+}
+.dayDate.lime {
+  background: var(--sage);
+}
+.dayDate.orange {
+  background: var(--peach);
+}
+.dayDate.blue {
+  background: var(--sea);
+}
+.dayDate.sand {
+  background: var(--sand);
+}
+.dayDate span {
+  font-family: Georgia, serif;
+  font-size: 21px;
+}
+.dayDate small {
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.dayBody {
+  padding: 25px 27px 27px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255,253,248,.76);
+  box-shadow: 0 8px 25px rgba(57,68,58,.045);
+}
+.dayTitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: end;
+  margin-bottom: 21px;
+}
+.dayTitle p {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.dayTitle h3 {
+  margin: 0;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 23px;
+}
+.dayTitle > span {
+  max-width: 310px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: right;
+}
+.dayItems {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.dayItem {
+  min-height: 154px;
+  padding: 15px;
+  border-radius: 13px;
+  background: rgba(239,233,220,.46);
+}
+.dayItem time {
+  display: block;
+  margin-bottom: 26px;
+  color: var(--sage-deep);
+  font-family: Georgia, serif;
+  font-size: 11px;
+}
+.dayItem strong {
+  display: block;
+  font-size: 13px;
+}
+.dayItem p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.staysSection {
+  border-radius: 30px;
+  background: rgba(228,240,240,.74);
+  box-shadow: inset 0 0 0 1px rgba(65,78,68,.07);
+}
+.hotelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.hotelCard {
+  position: relative;
+  min-height: 570px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  background: rgba(255,253,248,.9);
+  box-shadow: 0 9px 28px rgba(57,68,58,.055);
+}
+.hotelCard:nth-child(2) {
+  transform: translateY(12px);
+}
+.hotelIndex {
+  position: absolute;
+  right: 24px;
+  top: 21px;
+  color: #c6d5d3;
+  font-family: Georgia, serif;
+  font-size: 36px;
+}
+.hotelCity {
+  margin: 0 0 48px;
+  color: var(--sage-deep);
+  font-size: 10px;
+  letter-spacing: .13em;
+}
+.hotelCard h3 {
+  max-width: 270px;
+  margin: 0;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 24px;
+  line-height: 1.18;
+}
+.hotelNights {
+  color: var(--muted);
+  font-size: 11px;
+}
+.hotelPrice {
+  margin: 27px 0 18px;
+  padding: 16px 0;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+}
+.hotelPrice strong, .hotelPrice span {
+  display: block;
+}
+.hotelPrice strong {
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 18px;
+}
+.hotelPrice span {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.hotelCard ul {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+}
+.hotelCard li {
+  padding: 9px 0;
+  color: #626b63;
+  font-size: 11px;
+}
+.hotelCard li::before {
+  content: "·";
+  margin-right: 7px;
+  color: var(--sage-deep);
+  font-weight: 900;
+}
+.hotelReason {
+  margin: 24px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+.hotelCard > a {
+  position: absolute;
+  left: 28px;
+  bottom: 26px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: var(--sage-deep);
+  font-size: 11px;
+  font-weight: 700;
+}
+.hotelFineprint {
+  margin-top: 32px;
+  padding: 18px 21px;
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 15px;
+  border-radius: 15px;
+  background: var(--yellow);
+}
+.hotelFineprint strong {
+  font-family: "STKaiti", "KaiTi", serif;
+}
+.hotelFineprint p {
+  margin: 0;
+  color: #77745f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.budgetSection {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 6vw;
+  border-radius: 30px;
+  background: linear-gradient(135deg, rgba(245,223,212,.7), rgba(231,238,228,.85));
+  box-shadow: inset 0 0 0 1px rgba(65,78,68,.07);
+}
+.budgetIntro > p:not(.sectionNo) {
+  max-width: 450px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.travelerToggle {
+  margin-top: 28px;
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255,255,255,.55);
+}
+.travelerToggle button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 11px;
+}
+.travelerToggle button.active {
+  background: var(--sage-deep);
+  color: white;
+}
+.budgetPanel {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255,253,248,.88);
+  box-shadow: 0 12px 36px rgba(57,68,58,.06);
+}
+.budgetTotal {
+  padding-bottom: 23px;
+  border-bottom: 1px dashed var(--line);
+}
+.budgetTotal span, .budgetTotal strong, .budgetTotal small {
+  display: block;
+}
+.budgetTotal span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.budgetTotal strong {
+  margin: 8px 0;
+  color: var(--sage-deep);
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+.budgetTotal small {
+  color: var(--muted);
+}
+.budgetRows > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  padding: 13px 0 16px;
+  border-bottom: 1px dashed var(--line);
+  overflow: hidden;
+}
+.budgetRows span, .budgetRows b {
+  position: relative;
+  z-index: 2;
+  font-size: 11px;
+}
+.budgetRows i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 9px;
+  background: var(--peach);
+}
+.budgetExcludes {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.65;
+}
+.readySection {
+  border-radius: 30px;
+  background: rgba(255,253,248,.65);
+}
+.checkGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.checkGrid article {
+  min-height: 210px;
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255,253,248,.88);
+  box-shadow: 0 7px 21px rgba(57,68,58,.04);
+}
+.checkGrid article:nth-child(3n+1) {
+  background: rgba(231,238,228,.8);
+}
+.checkGrid article:nth-child(3n+2) {
+  background: rgba(228,240,240,.8);
+}
+.checkGrid article:nth-child(3n+3) {
+  background: rgba(245,223,212,.7);
+}
+.checkGrid span {
+  color: var(--sage-deep);
+  font-family: Georgia, serif;
+  font-size: 11px;
+}
+.checkGrid h3 {
+  margin: 34px 0 9px;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 18px;
+}
+.checkGrid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+.weatherPlan {
+  margin-top: 18px;
+  padding: 18px 21px;
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 15px;
+  border: 1px dashed rgba(65,78,68,.2);
+  border-radius: 15px;
+  background: var(--sea-soft);
+}
+.weatherPlan strong {
+  font-family: "STKaiti", "KaiTi", serif;
+}
+.weatherPlan p {
+  margin: 0;
+  color: #647879;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.sourcesSection {
+  margin-bottom: 72px;
+  padding-left: 0;
+  padding-right: 0;
+}
+.sourcesSection > .sectionNo, .sourcesSection > h2, .sourceNote {
+  margin-left: clamp(22px, 5vw, 64px);
+  margin-right: clamp(22px, 5vw, 64px);
+}
+.sourceList {
+  margin-top: 42px;
+  border-top: 1px dashed var(--line);
+}
+.sourceList a {
+  min-height: 55px;
+  padding: 0 clamp(22px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  align-items: center;
+  border-bottom: 1px dashed var(--line);
+  transition: background .2s, padding .2s;
+}
+.sourceList a:hover {
+  background: rgba(231,238,228,.75);
+}
+.sourceList span {
+  color: var(--muted);
+  font-family: Georgia, serif;
+  font-size: 10px;
+}
+.sourceList strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+.sourceList i {
+  color: var(--sage-deep);
+  font-style: normal;
+}
+.sourceNote {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 10px;
+}
+footer {
+  width: min(1180px, calc(100% - 10vw));
+  margin: 0 auto 36px;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255,253,248,.68);
+}
+footer p, footer span {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+@media (max-width: 1050px) {
+  .heroGrid {
+    min-height: 540px;
+  }
+  .flightGrid.three {
+    grid-template-columns: 1fr;
+  }
+  .flightCard {
+    min-height: 325px;
+  }
+  .dayItems {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hotelGrid {
+    grid-template-columns: 1fr;
+  }
+  .hotelCard, .hotelCard:nth-child(2) {
+    min-height: 520px;
+    transform: none;
+  }
+}
+@media (max-width: 780px) {
+  .hero {
+    padding: 0 18px 20px;
+  }
+  .nav {
+    min-height: 68px;
+  }
+  .navLinks {
+    display: none;
+  }
+  .heroGrid {
+    padding: 38px 23px 30px;
+    grid-template-columns: 1fr;
+    gap: 45px;
+    border-radius: 24px;
+  }
+  h1 {
+    font-size: clamp(48px, 14vw, 68px);
+  }
+  .heroPhoto {
+    width: min(390px, 94%);
+    margin: 0 auto;
+  }
+  .photoImage {
+    aspect-ratio: 1 / .92;
+  }
+  .tripFacts {
+    grid-template-columns: 1fr;
+    margin-top: 16px;
+  }
+  .tripFacts div {
+    padding: 13px 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .tripFacts span {
+    margin: 0;
+  }
+  .statusStrip {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .section {
+    width: calc(100% - 36px);
+    margin-top: 48px;
+    padding: 58px 19px;
+    border-radius: 23px;
+  }
+  .sectionHead {
+    grid-template-columns: 1fr;
+    gap: 21px;
+  }
+  .routeSection, .scheduleSection, .sourcesSection {
+    width: calc(100% - 36px);
+  }
+  .routeLine {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .routeLine::before {
+    top: 0;
+    bottom: 0;
+    left: 47px;
+    right: auto;
+    border-left: 2px dashed #c9d2c8;
+    border-top: 0;
+  }
+  .routeLine article {
+    min-height: 160px;
+    padding-left: 21px;
+  }
+  .routeLine p {
+    margin-top: 24px;
+  }
+  .flightGrid.two {
+    grid-template-columns: 1fr;
+  }
+  .verifyCallout, .hotelFineprint, .weatherPlan {
+    grid-template-columns: 1fr;
+  }
+  .gantt {
+    overflow-x: auto;
+  }
+  .dayList {
+    padding: 0;
+  }
+  .dayCard {
+    grid-template-columns: 66px 1fr;
+    gap: 10px;
+  }
+  .dayCard::before {
+    left: 32px;
+  }
+  .dayDate {
+    width: 62px;
+    height: 62px;
+    border-width: 5px;
+  }
+  .dayDate span {
+    font-size: 15px;
+  }
+  .dayBody {
+    padding: 20px 15px;
+  }
+  .dayTitle {
+    display: block;
+  }
+  .dayTitle > span {
+    display: block;
+    margin-top: 9px;
+    text-align: left;
+  }
+  .dayItems {
+    grid-template-columns: 1fr;
+  }
+  .dayItem {
+    min-height: auto;
+  }
+  .dayItem time {
+    margin-bottom: 12px;
+  }
+  .budgetSection {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .travelerToggle {
+    display: flex;
+  }
+  .travelerToggle button {
+    flex: 1;
+  }
+  .budgetPanel {
+    padding: 23px 18px;
+  }
+  .checkGrid {
+    grid-template-columns: 1fr;
+  }
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+@media print {
+  .navLinks, .heroActions, .statusStrip, .travelerToggle {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .heroGrid, .section {
+    box-shadow: none;
+  }
+  .section {
+    padding: 38px 24px;
+    margin-top: 20px;
+    break-inside: avoid;
+  }
+  .flightCard, .dayCard, .hotelCard {
+    break-inside: avoid;
+  }
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-border-style: solid;
+      --tw-outline-style: solid;
+    }
+  }
+}
+[hidden] {
+  display: none !important;
+}
+body.depart-oct2 .ganttDates,
+body.depart-oct2 .ganttRow {
+  grid-template-columns: 130px repeat(7, 1fr);
+  min-width: 740px;
+}
+body.depart-oct2 .ganttDates b:nth-child(2),
+body.depart-oct2 .d1 {
+  display: none;
+}
+body.depart-oct2 .city1 { grid-column: 2 / span 1; }
+body.depart-oct2 .city2 { grid-column: 3 / span 2; }
+body.depart-oct2 .city3 { grid-column: 5 / span 2; }
+body.depart-oct2 .city4 { grid-column: 7 / span 1; }
+body.depart-oct2 .d3 { grid-column: 3; }
+body.depart-oct2 .d5 { grid-column: 5; }
+body.depart-oct2 .d7 { grid-column: 7; }
+body.depart-oct2 .d8 { grid-column: 8; }
+body.depart-oct2 .s4 { grid-column: 4; }
+body.depart-oct2 .s6 { grid-column: 6; }
+.dayPreview {
+  position: relative;
+  height: 235px;
+  margin: 18px 0 17px;
+  overflow: hidden;
+  border-radius: 17px;
+  background: var(--sage-soft);
+}
+.dayPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+.dayPreview:hover img { transform: scale(1.025); }
+.dayPreview figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 32px 18px 15px;
+  color: white;
+  background: linear-gradient(transparent, rgba(27,34,31,.72));
+  font-size: 11px;
+  letter-spacing: .03em;
+}
+.hotelChoiceNote {
+  margin: 30px clamp(22px, 5vw, 64px) 0;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: rgba(231,238,228,.58);
+  color: var(--muted);
+  font-size: 11px;
+}
+.hotelChoiceNote strong { color: var(--sage-deep); }
+.hotelGrid {
+  display: block;
+  margin-top: 32px;
+}
+.hotelCityGroup + .hotelCityGroup { margin-top: 48px; }
+.hotelCityHead {
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: end;
+  gap: 18px;
+}
+.hotelCityHead > span {
+  color: var(--sage-deep);
+  font-family: Georgia, serif;
+  font-size: 11px;
+}
+.hotelCityHead h3 {
+  margin: 0;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+.hotelCityHead p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: right;
+}
+.hotelOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.hotelChoice {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: rgba(255,253,248,.9);
+  box-shadow: 0 8px 26px rgba(57,68,58,.045);
+  cursor: pointer;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.hotelChoice:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(57,68,58,.09);
+}
+.hotelChoice.selected {
+  border-color: var(--sage-deep);
+  box-shadow: 0 0 0 2px rgba(83,111,91,.12), 0 14px 34px rgba(57,68,58,.09);
+}
+.hotelGalleryMain {
+  position: relative;
+  height: 235px;
+  overflow: hidden;
+  background: var(--sea-soft);
+}
+.hotelGalleryMain img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hotelGalleryMain figcaption {
+  position: absolute;
+  inset: auto 12px 12px auto;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgba(30,38,33,.75);
+  color: white;
+  font-size: 9px;
+  backdrop-filter: blur(8px);
+}
+.hotelSelectedMark {
+  position: absolute;
+  z-index: 3;
+  top: 13px;
+  left: 13px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255,253,248,.92);
+  color: var(--sage-deep);
+  font-size: 9px;
+  font-weight: 700;
+}
+.hotelGalleryStrip {
+  padding: 9px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  background: rgba(231,238,228,.45);
+}
+.hotelThumb {
+  position: relative;
+  height: 55px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  background: white;
+}
+.hotelThumb.active { border-color: var(--sage-deep); }
+.hotelThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hotelThumb span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 8px 3px 3px;
+  color: white;
+  background: linear-gradient(transparent, rgba(0,0,0,.7));
+  font-size: 8px;
+  text-align: center;
+}
+.hotelChoiceBody { padding: 18px 19px 19px; }
+.hotelChoiceTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.hotelChoiceTop span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+.hotelFit {
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 9px !important;
+  letter-spacing: 0 !important;
+}
+.hotelFit.good { color: #3f6650; background: #e1eee4; }
+.hotelFit.medium { color: #7b642d; background: #f4ead2; }
+.hotelFit.low { color: #8a5d4e; background: #f4dfd5; }
+.hotelChoice h4 {
+  margin: 10px 0 8px;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 19px;
+  font-weight: 500;
+}
+.hotelLocation {
+  min-height: 38px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+.hotelCost {
+  margin: 15px 0;
+  padding: 12px 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+}
+.hotelCost strong { color: var(--sage-deep); font-size: 17px; }
+.hotelCost span { color: var(--muted); font-size: 9px; }
+.hotelTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hotelTags span {
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 9px;
+}
+.hotelReview {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(228,240,240,.58);
+}
+.hotelReviewHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hotelReviewHead strong { color: var(--sage-deep); font-size: 13px; }
+.hotelReviewHead span { color: var(--muted); font-size: 8px; }
+.hotelReview p { margin: 8px 0 0; color: var(--muted); font-size: 9px; line-height: 1.65; }
+.hotelReview p b { color: var(--ink); }
+.hotelChoiceActions {
+  margin-top: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hotelSelectText { color: var(--sage-deep); font-size: 10px; font-weight: 700; }
+.hotelBook {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: rgba(255,255,255,.72);
+  font-size: 9px;
+}
+.hotelBook:hover { background: var(--sage-soft); }
+.todoSection { background: linear-gradient(135deg, rgba(231,238,228,.78), rgba(255,253,248,.78)); }
+.todoOverview {
+  margin: 35px 0 29px;
+  padding: 21px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: rgba(255,253,248,.78);
+}
+.todoProgressTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 15px;
+}
+.todoProgressTop strong { font-family: Georgia, serif; font-size: 24px; font-weight: 500; }
+.todoProgressTop span { color: var(--muted); font-size: 10px; }
+.todoTrack {
+  height: 7px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--sage-soft);
+}
+.todoTrack i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sage-deep);
+  transition: width .25s;
+}
+.todoReset {
+  align-self: center;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--muted);
+  background: transparent;
+  font-size: 9px;
+}
+.todoGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.todoPhase {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: rgba(255,253,248,.86);
+}
+.todoPhaseHead { margin-bottom: 14px; }
+.todoPhaseHead span { color: var(--sage-deep); font-family: Georgia, serif; font-size: 10px; }
+.todoPhaseHead h3 { margin: 4px 0 0; font-family: "Songti SC", serif; font-size: 19px; }
+.todoItem {
+  position: relative;
+  padding: 12px 0 12px 32px;
+  display: block;
+  border-top: 1px dashed var(--line);
+  cursor: pointer;
+}
+.todoItem input { position: absolute; opacity: 0; }
+.todoCheck {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #9bab9e;
+  border-radius: 6px;
+  color: transparent;
+  font-size: 11px;
+}
+.todoItem input:checked + .todoCheck { color: white; border-color: var(--sage-deep); background: var(--sage-deep); }
+.todoItem strong, .todoItem small { display: block; }
+.todoItem strong { font-size: 11px; line-height: 1.55; }
+.todoItem small { margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.55; }
+.todoItem:has(input:checked) strong { color: var(--muted); text-decoration: line-through; }
+.exportDock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 80;
+  width: min(680px, calc(100% - 28px));
+  padding: 10px 10px 10px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid rgba(65,78,68,.17);
+  border-radius: 18px;
+  background: rgba(255,253,248,.92);
+  box-shadow: 0 15px 48px rgba(46,57,48,.15);
+  backdrop-filter: blur(18px);
+  transform: translateX(-50%);
+}
+.exportDock div { min-width: 0; }
+.exportDock strong, .exportDock small { display: block; }
+.exportDock strong { color: var(--ink); font-family: "Songti SC", serif; font-size: 13px; font-weight: 600; }
+.exportDock small { margin-top: 3px; overflow: hidden; color: var(--muted); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.exportDock button, .exportConfirm {
+  flex: 0 0 auto;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  color: white;
+  background: var(--sage-deep);
+  font-size: 11px;
+  font-weight: 650;
+  transition: transform .2s, background .2s;
+}
+.exportDock button:hover, .exportConfirm:hover { background: #4f6857; transform: translateY(-1px); }
+.exportModal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(36,43,37,.42);
+  backdrop-filter: blur(9px);
+  transition: opacity .22s;
+}
+.exportModal.open { pointer-events: auto; opacity: 1; }
+.exportDialog {
+  width: min(720px, 100%);
+  max-height: calc(100vh - 48px);
+  padding: 28px;
+  overflow-y: auto;
+  border: 1px solid rgba(65,78,68,.16);
+  border-radius: 24px;
+  background: #fffdf8;
+  box-shadow: 0 32px 90px rgba(28,35,29,.26);
+  transform: translateY(14px) scale(.985);
+  transition: transform .22s;
+}
+.exportModal.open .exportDialog { transform: none; }
+.exportModalHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.exportModalHead span { color: var(--sage-deep); font-size: 9px; font-weight: 700; letter-spacing: .18em; }
+.exportModalHead h2 { margin: 7px 0 5px; font-family: "Songti SC", serif; font-size: 31px; font-weight: 500; }
+.exportModalHead p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.exportClose {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--muted);
+  background: transparent;
+  font-size: 19px;
+}
+.exportPicks { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.exportPick {
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(231,238,228,.38);
+}
+.exportPick > span { color: var(--sage-deep); font-size: 8px; font-weight: 750; letter-spacing: .12em; }
+.exportPick strong, .exportPick small { display: block; }
+.exportPick strong { margin-top: 7px; font-size: 12px; line-height: 1.5; }
+.exportPick small { margin-top: 3px; color: var(--muted); font-size: 9px; line-height: 1.55; }
+.exportHotels { grid-column: 1 / -1; background: rgba(228,240,240,.5); }
+.exportHotels ul { margin: 9px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; list-style: none; }
+.exportHotels li { padding-top: 8px; border-top: 1px dashed rgba(65,78,68,.2); color: var(--muted); font-size: 9px; line-height: 1.5; }
+.exportHotels li b { display: block; color: var(--ink); font-size: 10px; }
+.exportBudgetLine {
+  margin-top: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-radius: 14px;
+  color: #fff;
+  background: var(--sage-deep);
+}
+.exportBudgetLine span { font-size: 10px; }
+.exportBudgetLine strong { font-family: Georgia, serif; font-size: 25px; font-weight: 500; }
+.exportHint { margin: 15px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.exportActions { margin-top: 19px; display: flex; justify-content: flex-end; gap: 9px; }
+.exportCancel { padding: 12px 15px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; color: var(--muted); background: transparent; font-size: 10px; }
+.exportConfirm { min-width: 170px; }
+.printSelection { display: none; }
+body.exportModalOpen { overflow: hidden; }
+@media (max-width: 780px) {
+  .dayPreview { height: 190px; }
+  .hotelCityHead { grid-template-columns: 1fr; gap: 5px; }
+  .hotelCityHead p { text-align: left; }
+  .hotelOptions, .todoGrid { grid-template-columns: 1fr; }
+  .hotelChoiceNote, .todoOverview { grid-template-columns: 1fr; display: grid; }
+  .exportDock { bottom: 10px; padding-left: 13px; gap: 10px; }
+  .exportDock small { max-width: 165px; }
+  .exportDock button { padding: 12px 13px; }
+  .exportModal { padding: 12px; }
+  .exportDialog { max-height: calc(100vh - 24px); padding: 21px 18px; border-radius: 19px; }
+  .exportModalHead h2 { font-size: 26px; }
+  .exportPicks { grid-template-columns: 1fr; }
+  .exportHotels { grid-column: auto; }
+  .exportHotels ul { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .exportDock, .exportModal, .hotelChoiceNote, .hotelGalleryStrip, .hotelBook, .hotelSelectText, .hotelSelectedMark, .todoReset { display: none !important; }
+  .flightCard:not(.selected), .hotelChoice:not(.selected) { display: none !important; }
+  .flightGrid, .hotelOptions { grid-template-columns: 1fr !important; }
+  .section { break-inside: auto !important; }
+  .dayCard, .hotelChoice, .todoPhase, .budgetPanel, .flightCard { break-inside: avoid-page; }
+  .printSelection {
+    margin: 0 24px 22px;
+    padding: 20px;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--sage-soft);
+  }
+  .printSelection > div { padding: 10px 12px; border-left: 2px solid var(--sage-deep); }
+  .printSelection span, .printSelection strong, .printSelection small { display: block; }
+  .printSelection span { color: var(--sage-deep); font-size: 8px; letter-spacing: .12em; }
+  .printSelection strong { margin-top: 5px; font-size: 12px; }
+  .printSelection small { margin-top: 3px; color: var(--muted); font-size: 9px; line-height: 1.5; }
+}
+</style><title>泰国八日旅行提案｜曼谷 · 芭提雅 · 普吉岛</title><meta name="description" content="2026 年 10 月 1–8 日，从上海出发的泰国三城旅行计划，含航班选择、逐日行程、酒店、门票和预算。"/>
+</head><body><main><section class="hero" id="top"><nav class="nav" aria-label="页面导航"><a class="brand" href="#top">我的泰国旅行本</a><div class="navLinks"><a href="#route">路线</a><a href="#flights">航班</a><a href="#schedule">日程</a><a href="#stays">住宿</a><a href="#budget">预算</a></div></nav><div class="heroGrid"><div class="heroContent"><p class="eyebrow">2026 年的国庆假期 · 从上海出发</p><h1>去泰国，<br/><em>慢慢玩八天</em></h1><p class="heroIntro">曼谷看寺庙和河岸，芭提雅去海岛放空，再到普吉看安达曼海。 这是一份留有余地、可以真正照着走的个人行程。</p><div class="heroActions"><a class="primaryButton" href="#route">先看路线 <span>↓</span></a><button class="ghostButton">打印 / 存为 PDF</button></div></div><figure class="heroPhoto"><div class="photoTape"></div><div class="photoImage" role="img" aria-label="曼谷郑王庙日落与湄南河"></div><figcaption>第一站：曼谷的傍晚 · Wat Arun</figcaption></figure></div><div class="tripFacts" aria-label="旅行概要"><div><span>什么时候</span><strong>10 月 1 日 — 8 日</strong></div><div><span>去哪里</span><strong>曼谷 · 芭提雅 · 普吉</strong></div><div><span>大概花费</span><strong>约 ¥10,600 / 人</strong></div></div></section><aside class="statusStrip"><span>写在前面</span><p>航班、酒店与门票价格查于 2026 年 8 月 19 日；国庆库存变化快，页面里的数字用来做选择，不是最终报价。</p></aside><section class="routeSection section" id="route"><div class="sectionHead"><div><p class="sectionNo">第一部分 · 路线</p><h2>这趟旅行<br/>怎么走</h2></div><p class="sectionLead">芭提雅不再折回曼谷：10 月 5 日从 U‑Tapao 直飞普吉；10 月 7 日提前飞回曼谷， 给国际返程留出整整一晚缓冲。</p></div><div class="routeLine"><article class="active"><span>01</span><p>10.01–03 · 2 晚</p><h3>曼谷 Bangkok</h3><small>王宫 · 寺庙 · 河岸</small></article><article><span>02</span><p>10.03–05 · 2 晚</p><h3>芭提雅 Pattaya</h3><small>真理圣殿 · 珊瑚岛</small></article><article><span>03</span><p>10.05–07 · 2 晚</p><h3>普吉 Phuket</h3><small>皮皮岛 · 老城</small></article><article><span>04</span><p>10.07–08 · 1 晚</p><h3>曼谷 Bangkok</h3><small>返程缓冲 · 唐人街</small></article></div><div class="routeNote"><strong>路线关键</strong><span>曼谷 → 芭提雅公路约 2h</span><span>U‑Tapao → 普吉直飞约 1h40m</span><span>普吉 → 曼谷直飞约 1h30m</span></div></section><section class="flightsSection section" id="flights"><div class="sectionHead"><div><p class="sectionNo">第二部分 · 航班</p><h2>先把航班<br/>选好</h2></div><div class="selectionSummary"><span>我现在倾向的组合</span><strong>春秋航空 9C7285</strong><i>＋</i><strong>中国东方航空 MU542</strong></div></div><div class="flightGroup"><div class="groupTitle"><span>A</span><div><h3>去程 · 上海 → 曼谷</h3><p>点击卡片选择；显示均为当地时间。</p></div></div><div class="flightGrid three"><button class="flightCard selected" aria-pressed="true"><div class="flightTop"><span>10.01 周四</span><b>首选</b></div><strong class="flightTime">17:00 — 20:30</strong><h4>春秋航空 9C7285</h4><p class="routeCode">PVG → BKK · 直飞约 4h30m</p><p>当晚正常入住，10 月 2 日可以完整游玩；低成本航司，务必把托运行李与餐食加入比价。</p><span class="selectMark">✓ 已选</span></button><button class="flightCard " aria-pressed="false"><div class="flightTop"><span>10.01 周四</span><b>晚出发</b></div><strong class="flightTime">20:50 — 00:25 +1</strong><h4>吉祥航空 HO1351</h4><p class="routeCode">PVG → BKK · 直飞约 4h35m</p><p>白天更从容，但约 02:00 才能到酒店。必须预订 10 月 1 日当晚房间并备注凌晨入住。</p><span class="selectMark">选择此班</span></button><button class="flightCard " aria-pressed="false"><div class="flightTop"><span>10.02 周五</span><b>舒适</b></div><strong class="flightTime">07:30 — 11:05</strong><h4>泰国航空 TG663</h4><p class="routeCode">PVG T2 → BKK · 直飞约 4h35m</p><p>全服务体验较好，但会损失 10 月 2 日上午；可少订 1 晚曼谷酒店，实际总价未必更高。</p><span class="selectMark">选择此班</span></button></div></div><div class="flightGroup"><div class="groupTitle"><span>B</span><div><h3>回程 · 曼谷 → 上海</h3><p>已将公开时刻与输入差异标出。</p></div></div><div class="flightGrid two"><button class="flightCard selected" aria-pressed="true"><div class="flightTop"><span>10.08 周四</span><b>稳妥</b></div><strong class="flightTime">13:35 — 18:55</strong><h4>中国东方航空 MU542</h4><p class="routeCode">BKK → PVG · 直飞约 4h20m</p><p>公开时刻目前显示 18:55 抵达，而非输入的 18:35。上午 09:30 左右离开市区，晚间到家更轻松。</p><span class="selectMark">✓ 已选</span></button><button class="flightCard " aria-pressed="false"><div class="flightTop"><span>10.08 周四</span><b>多半天</b></div><strong class="flightTime">18:25 — 23:55</strong><h4>晚班预选 · 航班号待确认</h4><p class="routeCode">BKK → PVG · 直飞约 4h30m</p><p>可以保留曼谷半日。当前公开时刻存在冲突，9C8892 在同一季节出现过多个时段，请以 10 月 8 日出票页为准。</p><span class="selectMark">选择此班</span></button></div></div><div class="verifyCallout"><strong>最终建议</strong><p>去程优先 9C7285，换来完整的 10 月 2 日；回程先锁定可核验的 MU542。若 18:25 晚班在出票页确认存在且价格合理，再换晚班，多留半天曼谷。</p></div></section><section class="scheduleSection section" id="schedule"><div class="sectionHead"><div><p class="sectionNo">第三部分 · 每日安排</p><h2>每天做什么，<br/>晚上住哪里</h2></div><p class="sectionLead">橙色是移动日，蓝色是出海日。真正的休息时间也被留在了图上，而不是塞满景点。</p></div><div class="gantt" aria-label="行程甘特图"><div class="ganttDates"><span>项目</span><b>10.01</b><b>10.02</b><b>10.03</b><b>10.04</b><b>10.05</b><b>10.06</b><b>10.07</b><b>10.08</b></div><div class="ganttRow"><strong>曼谷</strong><i class="bar city1">2 晚</i><i class="bar city4">1 晚</i></div><div class="ganttRow"><strong>芭提雅</strong><i class="bar city2">2 晚</i></div><div class="ganttRow"><strong>普吉岛</strong><i class="bar city3">2 晚</i></div><div class="ganttRow"><strong>移动</strong><i class="dot d1"></i><i class="dot d3"></i><i class="dot d5"></i><i class="dot d7"></i><i class="dot d8"></i></div><div class="ganttRow"><strong>出海</strong><i class="sea s4">珊瑚岛</i><i class="sea s6">皮皮岛</i></div></div><div class="dayList"><article class="dayCard"><div class="dayDate lime"><span>10.01</span><small>曼谷</small></div><div class="dayBody"><div class="dayTitle"><div><p>DAY 01 · 上海 → 曼谷</p><h3>抵达浦东机场</h3></div><span>住宿：Eastin Grand Hotel Sathorn · 第 1 晚</span></div><div class="dayItems"><div class="dayItem"><time>14:00</time><strong>抵达浦东机场</strong><p>国庆首日建议至少提前 3 小时到达，完成值机与出境。</p></div><div class="dayItem"><time>17:00</time><strong>搭乘推荐航班</strong><p>春秋 9C7285，20:30 抵达素万那普机场。</p></div><div class="dayItem"><time>21:30</time><strong>机场 → 酒店</strong><p>Grab / 机场出租车约 40–70 分钟，路况拥堵时更久。</p></div><div class="dayItem"><time>22:45</time><strong>入住休息</strong><p>夜宵放在酒店附近，避免第一晚排强活动。</p></div></div></div></article><article class="dayCard"><div class="dayDate orange"><span>10.02</span><small>曼谷</small></div><div class="dayBody"><div class="dayTitle"><div><p>DAY 02 · 王宫与湄南河</p><h3>大皇宫 &amp; 玉佛寺</h3></div><span>住宿：Eastin Grand Hotel Sathorn · 第 2 晚</span></div><div class="dayItems"><div class="dayItem"><time>08:30–10:30</time><strong>大皇宫 &amp; 玉佛寺</strong><p>门票 ฿500｜建议 2 小时｜覆盖肩膝，尽量开门即入场。</p></div><div class="dayItem"><time>10:45–12:15</time><strong>卧佛寺 Wat Pho</strong><p>门票 ฿300｜建议 1–1.5 小时｜从大皇宫步行可达。</p></div><div class="dayItem"><time>14:00–15:15</time><strong>郑王庙 Wat Arun</strong><p>门票 ฿200｜建议 1 小时｜由 Tha Tien 码头乘摆渡船过河。</p></div><div class="dayItem"><time>17:00–20:30</time><strong>湄南河日落 + ICONSIAM</strong><p>公共船票按次购买；商场与河岸免费，晚餐约 ฿350–700。</p></div></div></div></article><article class="dayCard"><div class="dayDate sand"><span>10.03</span><small>芭提雅</small></div><div class="dayBody"><div class="dayTitle"><div><p>DAY 03 · 曼谷 → 芭提雅</p><h3>公路转场</h3></div><span>住宿：Amethyst Hotel Pattaya · 第 1 晚</span></div><div class="dayItems"><div class="dayItem"><time>08:30–10:30</time><strong>公路转场</strong><p>包车最省心约 2 小时；机场巴士更省钱但需要接驳。</p></div><div class="dayItem"><time>12:30–15:00</time><strong>真理圣殿</strong><p>日场 ฿500｜建议 2–2.5 小时｜含导览，现场提供安全帽。</p></div><div class="dayItem"><time>16:00–17:30</time><strong>Pratumnak 山观景台</strong><p>免费｜建议 45–60 分钟｜与海滨步行组合。</p></div><div class="dayItem"><time>18:30–21:00</time><strong>海鲜晚餐 / Terminal 21</strong><p>商场免费｜晚餐约 ฿450–800，雨天也好调整。</p></div></div></div></article><article class="dayCard"><div class="dayDate blue"><span>10.04</span><small>芭提雅</small></div><div class="dayBody"><div class="dayTitle"><div><p>DAY 04 · 珊瑚岛慢游</p><h3>Bali Hai 码头 → Koh Larn</h3></div><span>住宿：Amethyst Hotel Pattaya · 第 2 晚</span></div><div class="dayItems"><div class="dayItem"><time>08:00–09:00</time><strong>Bali Hai 码头 → Koh Larn</strong><p>公共渡轮约 ฿30/程、约 40–45 分钟；快艇更快但更贵。</p></div><div class="dayItem"><time>09:00–15:30</time><strong>珊瑚岛海滩</strong><p>岛屿免费｜建议 5–6 小时｜岛上双条车、躺椅及水上项目另付。</p></div><div class="dayItem"><time>16:30–18:00</time><strong>酒店泳池 / 按摩</strong><p>留出洗漱和休息时间；泰式按摩约 ฿300–600。</p></div><div class="dayItem"><time>19:30–20:45</time><strong>蒂芬妮秀（可选）</strong><p>约 ฿1,000 起｜演出约 75 分钟｜不计入基础预算。</p></div></div></div></article><article class="dayCard"><div class="dayDate lime"><span>10.05</span><small>普吉岛</small></div><div class="dayBody"><div class="dayTitle"><div><p>DAY 05 · 花园与海岛转场</p><h3>东芭乐园 Nong Nooch</h3></div><span>住宿：Hotel Clover Patong Phuket · 第 1 晚</span></div><div class="dayItems"><div class="dayItem"><time>08:00–11:00</time><strong>东芭乐园 Nong Nooch</strong><p>推荐套票 ฿670｜建议 2.5–3 小时｜含观光车与表演的组合更省脚力。</p></div><div class="dayItem"><time>11:00–12:00</time><strong>前往 U-Tapao 机场</strong><p>建议包车并预留至少 2 小时值机缓冲。</p></div><div class="dayItem"><time>13:00–17:40</time><strong>U-Tapao → Phuket</strong><p>曼谷航空每日约 1 班，直飞 1h40m；具体起飞时刻需按日期确认。</p></div><div class="dayItem"><time>18:30–21:00</time><strong>芭东入住与海边散步</strong><p>只安排轻松晚餐，为次日早起出海留体力。</p></div></div></div></article><article class="dayCard"><div class="dayDate blue"><span>10.06</span><small>普吉岛</small></div><div class="dayBody"><div class="dayTitle"><div><p>DAY 06 · 皮皮岛一日</p><h3>酒店接送至码头</h3></div><span>住宿：Hotel Clover Patong Phuket · 第 2 晚</span></div><div class="dayItems"><div class="dayItem"><time>07:00–08:30</time><strong>酒店接送至码头</strong><p>选择含酒店接送、午餐、浮潜装备的正规运营商。</p></div><div class="dayItem"><time>08:30–16:30</time><strong>皮皮岛 + 玛雅湾</strong><p>快艇团约 ฿1,900–2,800｜国家公园费 ฿400 需确认是否包含。</p></div><div class="dayItem"><time>16:30–18:00</time><strong>返程与休息</strong><p>全日团通常 18:00 左右回到酒店，海况会影响时长。</p></div><div class="dayItem"><time>19:30</time><strong>自由晚餐</strong><p>若晕船或天气差，将出海改为老城 + 泰式料理课。</p></div></div></div></article><article class="dayCard"><div class="dayDate orange"><span>10.07</span><small>曼谷</small></div><div class="dayBody"><div class="dayTitle"><div><p>DAY 07 · 普吉 → 曼谷</p><h3>普吉老城</h3></div><span>住宿：Eastin Grand Hotel Sathorn · 第 3 晚</span></div><div class="dayItems"><div class="dayItem"><time>08:30–11:00</time><strong>普吉老城</strong><p>免费｜建议 2 小时｜彩色骑楼、咖啡与伴手礼。</p></div><div class="dayItem"><time>12:00–16:00</time><strong>HKT → BKK</strong><p>选抵达素万那普 BKK 的直飞约 1h30m，避免次日跨机场。</p></div><div class="dayItem"><time>17:30–19:00</time><strong>入住与休息</strong><p>回到同一家曼谷酒店，行李与交通最省心。</p></div><div class="dayItem"><time>19:30–22:00</time><strong>唐人街 Yaowarat</strong><p>免费｜建议 2 小时｜街头餐饮预算 ฿400–700。</p></div></div></div></article><article class="dayCard"><div class="dayDate sand"><span>10.08</span><small>返程</small></div><div class="dayBody"><div class="dayTitle"><div><p>DAY 08 · 曼谷 → 上海</p><h3>早餐与退房</h3></div><span>住宿：当晚回到上海</span></div><div class="dayItems"><div class="dayItem"><time>08:00–09:00</time><strong>早餐与退房</strong><p>酒店寄存行李；确认机场与航站楼。</p></div><div class="dayItem"><time>09:30</time><strong>早班方案前往 BKK</strong><p>如乘 MU542，建议此时出发，最晚提前 3 小时到机场。</p></div><div class="dayItem"><time>10:00–13:30</time><strong>晚班方案：Jim Thompson House</strong><p>门票约 ฿200｜约 1.5 小时；之后午餐并取行李。</p></div><div class="dayItem"><time>14:30</time><strong>晚班方案前往 BKK</strong><p>仅在 18:25 班次最终确认后采用；23:55 抵达浦东。</p></div></div></div></article></div></section><section class="staysSection section" id="stays"><div class="sectionHead"><div><p class="sectionNo">第四部分 · 住宿</p><h2>晚上住哪里</h2></div><p class="sectionLead">按 2 人 1 间中档房规划。房价为当前可查价格与国庆波动后的建议锁价区间，最终以含税、可取消、含早餐的同口径价格比较。</p></div><div class="hotelGrid"><article class="hotelCard"><div class="hotelIndex">01</div><p class="hotelCity">BANGKOK</p><h3>Eastin Grand Hotel Sathorn</h3><p class="hotelNights">10.01–03 / 10.07–08 · 共 3 晚</p><div class="hotelPrice"><strong>฿3,800–5,200 / 间夜</strong><span>约 ¥780–1,070</span></div><ul><li>BTS Surasak 站直连</li><li>无边泳池与健身房</li><li>全馆 Wi‑Fi</li><li>早餐 06:00–11:30</li></ul><p class="hotelReason">三晚统一住址，适合王宫线与返程；若选择 10 月 2 日早班抵达，取消 10 月 1 日房晚。</p><a href="https://www.eastinhotelsresidences.com/eastingrandsathornbangkok/" target="_blank" rel="noreferrer">查看酒店官网 ↗</a></article><article class="hotelCard"><div class="hotelIndex">02</div><p class="hotelCity">PATTAYA</p><h3>Amethyst Hotel Pattaya</h3><p class="hotelNights">10.03–05 · 共 2 晚</p><div class="hotelPrice"><strong>฿2,100–3,200 / 间夜</strong><span>约 ¥430–660</span></div><ul><li>屋顶无边泳池</li><li>健身中心</li><li>28㎡ 起双人房</li><li>早餐可加购</li></ul><p class="hotelReason">位于市中心，夜间觅食方便；去真理圣殿约 15–25 分钟车程，去码头约 10–15 分钟。</p><a href="https://amethysthotelpattaya.com/" target="_blank" rel="noreferrer">查看酒店官网 ↗</a></article><article class="hotelCard"><div class="hotelIndex">03</div><p class="hotelCity">PHUKET</p><h3>Hotel Clover Patong Phuket</h3><p class="hotelNights">10.05–07 · 共 2 晚</p><div class="hotelPrice"><strong>฿2,300–3,600 / 间夜</strong><span>约 ¥470–740</span></div><ul><li>芭东中心位置</li><li>屋顶泳池</li><li>4 星生活方式酒店</li><li>Wi‑Fi / 健身设施</li></ul><p class="hotelReason">适合一日游接送与夜间步行；若更重视安静，可换到卡塔海滩同价位酒店。</p><a href="https://patongphuket.hotelclover.com/" target="_blank" rel="noreferrer">查看酒店官网 ↗</a></article></div><div class="hotelFineprint"><strong>凌晨入住提醒</strong><p>选择 HO1351（00:25 抵达）时，酒店仍要从 10 月 1 日订起，并提前书面备注“约 02:00 抵店”；否则可能被按 no‑show 取消。</p></div></section><section class="budgetSection section" id="budget"><div class="budgetIntro"><p class="sectionNo">第五部分 · 预算</p><h2>大概要<br/>花多少钱</h2><p>以人民币估算，1 THB ≈ ¥0.21；机票按国庆中档价格占位，实际付款前建议留 10%–15% 浮动。</p><div class="travelerToggle" aria-label="选择出行人数"><button class="active">2 人同行 / 分摊房费</button><button class="">1 人独行</button></div></div><div class="budgetPanel"><div class="budgetTotal"><span>当前选择 · 预计人均</span><strong>¥10,550</strong><small>合理区间 ¥9,495–¥12,344</small></div><div class="budgetRows"><div><span>国际往返机票</span><b>¥3,800</b><i style="width:36.018957345971565%"></i></div><div><span>泰国境内 2 段机票</span><b>¥800</b><i style="width:7.5829383886255926%"></i></div><div><span>7 晚住宿</span><b>¥2,350</b><i style="width:22.274881516587676%"></i></div><div><span>门票 / 出海团</span><b>¥1,300</b><i style="width:12.322274881516588%"></i></div><div><span>城际与市内交通</span><b>¥900</b><i style="width:8.530805687203792%"></i></div><div><span>餐饮</span><b>¥1,150</b><i style="width:10.90047393364929%"></i></div><div><span>电话卡 / 保险</span><b>¥250</b><i style="width:2.3696682464454977%"></i></div></div><p class="budgetExcludes">未计：购物、酒吧消费、蒂芬妮秀、个人水上项目，以及上海往返浦东机场交通。</p></div></section><section class="readySection section"><div class="sectionHead"><div><p class="sectionNo">最后 · 出发前</p><h2>我的行前<br/>小清单</h2></div><p class="sectionLead">10 月是雨季向凉季过渡期，曼谷、芭提雅仍可能阵雨，普吉的海况更需要保留弹性。</p></div><div class="checkGrid"><article><span>01</span><h3>护照与免签</h3><p>中国普通护照按中泰双边协议单次免签停留不超过 30 天；出发前再次核对最新政策。</p></article><article><span>02</span><h3>TDAC</h3><p>所有非泰籍旅客入境前填写泰国电子入境卡，只使用官方免费入口，建议抵达前 3 天内完成。</p></article><article><span>03</span><h3>航班同机场</h3><p>境内回曼谷尽量落地 BKK 而非 DMK，避免次日跨机场；国际航班提前 3 小时到达。</p></article><article><span>04</span><h3>出海可退改</h3><p>皮皮岛团选可因天气取消或改期的产品，国家公园费与酒店接送是否包含要写进订单。</p></article><article><span>05</span><h3>着装与防雨</h3><p>寺庙需要遮肩过膝；带折叠伞、防水手机袋、凉鞋及轻薄长裤。</p></article><article><span>06</span><h3>保险与支付</h3><p>投保医疗、航班延误与水上活动；现金、Visa/Mastercard、支付宝/微信组合使用。</p></article></div><div class="weatherPlan"><strong>雨天替代</strong><p>普吉出海取消 → 普吉老城 + Aquaria + 泰餐课；芭提雅海况差 → 真理圣殿 + Terminal 21 + 按摩；曼谷暴雨 → 暹罗商圈 + Jim Thompson House。</p></div></section><section class="sourcesSection section"><p class="sectionNo">我查过的资料</p><h2>需要复核时，<br/>从这里打开</h2><div class="sourceList"><a href="https://www.airportia.com/route/shanghai-bangkok-flights-pvg-bkk/" target="_blank" rel="noreferrer"><span>01</span><strong>国际航班公开时刻</strong><i>↗</i></a><a href="https://en.ch.com/flights/flight-date/BKK-SHA/" target="_blank" rel="noreferrer"><span>02</span><strong>春秋航空 BKK–上海时刻</strong><i>↗</i></a><a href="https://www.royalgrandpalace.th/en/visit/faq" target="_blank" rel="noreferrer"><span>03</span><strong>大皇宫官方票价与开放时间</strong><i>↗</i></a><a href="https://www.watpho.org/en/contact/plan" target="_blank" rel="noreferrer"><span>04</span><strong>卧佛寺官方参观信息</strong><i>↗</i></a><a href="https://sanctuaryoftruthmuseum.com/visit-us/" target="_blank" rel="noreferrer"><span>05</span><strong>真理圣殿官方参观信息</strong><i>↗</i></a><a href="https://www.nongnooch.world/ticket/home" target="_blank" rel="noreferrer"><span>06</span><strong>东芭乐园官方购票</strong><i>↗</i></a><a href="https://www.flightsfrom.com/UTP-HKT" target="_blank" rel="noreferrer"><span>07</span><strong>芭提雅与普吉直飞时刻</strong><i>↗</i></a><a href="https://www.tourismthailand.org/Articles/thailand-october" target="_blank" rel="noreferrer"><span>08</span><strong>泰国 10 月旅行提示</strong><i>↗</i></a><a href="https://mfa.go.th/en/content/thcn280124" target="_blank" rel="noreferrer"><span>09</span><strong>中泰普通护照互免签证</strong><i>↗</i></a><a href="https://tdac.immigration.go.th/arrival-card/" target="_blank" rel="noreferrer"><span>10</span><strong>TDAC 官方入口</strong><i>↗</i></a><a href="https://unsplash.com/photos/g7r4YbN0JBg" target="_blank" rel="noreferrer"><span>11</span><strong>主视觉摄影 · Johnny Africa / Unsplash</strong><i>↗</i></a></div><p class="sourceNote">航班、酒店、门票与汇率均会变化；本页是 2026.08.19 的决策底稿，不替代出票页与景点当天公告。</p></section><footer><a class="brand" href="#top">我的泰国旅行本</a><p>上海 → 曼谷 → 芭提雅 → 普吉 → 曼谷</p><span>2026 年 10 月 1—8 日</span></footer></main><script type="module" src="/@id/__x00__virtual:vite-rsc/entry-browser" id="_R_" async=""></script>
+<script>
+(() => {
+  const groups = [...document.querySelectorAll('.flightGrid')];
+  const summary = [...document.querySelectorAll('.selectionSummary strong')];
+  const dayCards = [...document.querySelectorAll('.dayList .dayCard')];
+  const dayLabels = dayCards.map(card => card.querySelector('.dayTitle p'));
+  const originalDayLabels = dayLabels.map(label => label.textContent);
+  const firstDayTitle = dayCards[0].querySelector('.dayTitle > div');
+  const firstDayItems = dayCards[0].querySelector('.dayItems');
+  const secondDayTitle = dayCards[1].querySelector('.dayTitle > div');
+  const secondDayStay = dayCards[1].querySelector('.dayTitle > span');
+  const secondDayItems = dayCards[1].querySelector('.dayItems');
+  const seventhDayStay = dayCards[6].querySelector('.dayTitle > span');
+  const eighthDayTitle = dayCards[7].querySelector('.dayTitle > div');
+  const eighthDayItems = dayCards[7].querySelector('.dayItems');
+  const originals = {
+    firstDayTitle: firstDayTitle.innerHTML,
+    firstDayItems: firstDayItems.innerHTML,
+    secondDayTitle: secondDayTitle.innerHTML,
+    secondDayStay: secondDayStay.textContent,
+    secondDayItems: secondDayItems.innerHTML,
+    seventhDayStay: seventhDayStay.textContent,
+    eighthDayTitle: eighthDayTitle.innerHTML,
+    eighthDayItems: eighthDayItems.innerHTML
+  };
+  const outboundDeltas = [0, 450, 700];
+  const returnDeltas = [0, -150];
+  let outboundIndex = 0;
+  let returnIndex = 0;
+  let travelers = 2;
+  let selectedHotels = { bangkok: 0, pattaya: 0, phuket: 0 };
+
+  const yuan = value => new Intl.NumberFormat('zh-CN', {
+    style: 'currency', currency: 'CNY', maximumFractionDigits: 0
+  }).format(value);
+
+  const hotelChoices = {
+    bangkok: [
+      {
+        name: 'Eastin Grand Hotel Sathorn', nightly: 920, rating: '4.7 / 5', reviews: '684 条携程点评',
+        fit: '路线最均衡', fitClass: 'good', ctrip: 'https://hotels.ctrip.com/hotels/996730.html',
+        location: 'BTS Surasak 站直连；去河岸和寺庙线顺手，BKK 机场打车通常约 35–55 分钟。',
+        tags: ['BTS 直连', '无边泳池', '早餐 06:00–11:00', '24h 客房送餐'],
+        praise: '交通、早餐、泳池与服务是高频好评，适合第一次去曼谷。',
+        watch: '热门日期涨价明显；河岸方便，但机场没有轨道直连。',
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/1mc0c12000stxc3926169_W_1280_853_R5_Q70.jpg','外观'],
+          ['https://dimg04.c-ctrip.com/images/02004120009hl7v5h390C_W_1280_853_R5_Q70.jpg','入口'],
+          ['https://dimg04.c-ctrip.com/images/02061120009hl8hvwA885_W_1280_853_R5_Q70.jpg','客房'],
+          ['https://dimg04.c-ctrip.com/images/0202d120009hlc0vs13B4_W_1280_853_R5_Q70.jpg','早餐']
+        ]
+      },
+      {
+        name: 'Radisson Hotel Chateau de Bangkok', nightly: 760, rating: '4.6 / 5', reviews: '304 条携程点评',
+        fit: '市中心方便', fitClass: 'good', ctrip: 'https://hotels.ctrip.com/hotels/996718.html',
+        location: '距 BTS Ploenchit 约 480m；购物与用餐方便，去老城景点约 30–45 分钟。',
+        tags: ['近 Ploenchit', '房间较大', '室外泳池', '免费接驳车'],
+        praise: '房间宽敞、服务友好、周边生活便利，家庭房评价尤其好。',
+        watch: '部分评价认为早餐偏简单，个别房间空调体验一般。',
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/0222m12000qts38cmE998_W_1280_853_R5_Q70.jpg','外观'],
+          ['https://dimg04.c-ctrip.com/images/1mc0p12000ix0tdw695E0_W_1280_853_R5_Q70.jpg','大堂'],
+          ['https://dimg04.c-ctrip.com/images/1mc0l12000iinje99A12F_W_1280_853_R5_Q70.jpg','客房'],
+          ['https://dimg04.c-ctrip.com/images/1mc0612000ixf5b5239C8_W_1280_853_R5_Q70.jpg','泳池']
+        ]
+      },
+      {
+        name: 'The Quarter Ratchayothin by UHG', nightly: 430, rating: '4.5 / 5', reviews: '1,216 条携程点评',
+        fit: '本行程偏远', fitClass: 'low', ctrip: 'https://hotels.ctrip.com/hotels/117719146.html',
+        location: '距 BTS Ratchayothin 约 420m；靠近乍都乍和 DMK，但到王宫、河岸与 BKK 都较远。',
+        tags: ['高性价比', '高空泳池', '2024 开业', '楼下 7-11'],
+        praise: '新、干净、价格友好，高空泳池和便利店是主要优点。',
+        watch: '临主路房间可能吵；与本次老城和 BKK 路线匹配度最低。',
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/1mc6e12000g9azbhg2380_W_1280_853_R5_Q70.jpg','外观'],
+          ['https://dimg04.c-ctrip.com/images/1mc5812000g9b22hcF04B_W_1280_853_R5_Q70.jpg','大堂'],
+          ['https://dimg04.c-ctrip.com/images/1mc0m12000eyfibzr566F_W_1280_853_R5_Q70.jpg','客房'],
+          ['https://dimg04.c-ctrip.com/images/1mc4y12000g9b578300CE_W_1280_853_R5_Q70.jpg','泳池']
+        ]
+      },
+      {
+        name: 'Ascott Thonglor Bangkok', nightly: 880, rating: '4.6 / 5', reviews: '2,000 条携程点评',
+        fit: '餐饮生活最佳', fitClass: 'medium', ctrip: 'https://hotels.ctrip.com/hotels/91650075.html',
+        location: '距 BTS Thong Lo 约 310m；餐厅咖啡馆密集，但去王宫与河岸约 40–55 分钟。',
+        tags: ['近 Thong Lo', '洗衣干衣机', '室外泳池', '服务公寓'],
+        praise: '整洁、宽敞、交通和周边餐饮获得高频好评，长住舒适。',
+        watch: '与此次老城行程方向相反；高峰期 Sukhumvit 路段拥堵。',
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/0226k120009kkulsq2FDE_W_1280_853_R5_Q70.jpg','外观'],
+          ['https://dimg04.c-ctrip.com/images/1mc5w12000cq7i7dyCC0C_W_1280_853_R5_Q70.jpg','大堂'],
+          ['https://dimg04.c-ctrip.com/images/0220m120009kkunof4E41_W_1280_853_R5_Q70.jpg','客房'],
+          ['https://dimg04.c-ctrip.com/images/1mc0j12000r6axpg7A19F_W_1280_853_R5_Q70.jpg','泳池']
+        ]
+      },
+      {
+        name: 'Eastin Grand Hotel Phayathai', nightly: 1180, rating: '4.8 / 5', reviews: '5,173 条携程点评',
+        fit: '机场交通最佳', fitClass: 'good', ctrip: 'https://hotels.ctrip.com/hotels/107192874.html',
+        location: '连通 Airport Rail Link 与 BTS Phaya Thai；BKK 约 40–45 分钟，去 Siam 仅 2 站。',
+        tags: ['机场快线直连', 'BTS 直连', '双无边泳池', '早餐至 11:30'],
+        praise: '交通、早餐、两座泳池和新设施风评突出，返程最省心。',
+        watch: '价格通常是曼谷候选中最高；去河岸仍需 BTS 转船。',
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/1mc3n12000dfw626b3A0B_W_1280_853_R5_Q70.jpg','外观'],
+          ['https://dimg04.c-ctrip.com/images/1mc3f12000dfwb3ga606E_W_1280_853_R5_Q70.jpg','大堂'],
+          ['https://dimg04.c-ctrip.com/images/1mc4712000bgqwilg68D2_W_1280_853_R5_Q70.jpg','客房'],
+          ['https://dimg04.c-ctrip.com/images/1mc0c12000dfw3jsoF351_W_1280_853_R5_Q70.jpg','泳池']
+        ]
+      }
+    ],
+    pattaya: [
+      {
+        name: 'Amethyst Hotel Pattaya', nightly: 560, rating: '9.3 / 10', reviews: '177 条 Trip.com 点评',
+        fit: '综合首选', fitClass: 'good', ctrip: 'https://hotels.ctrip.com/hotels/94011000.html',
+        location: '市中心，去 Bali Hai 码头约 10–15 分钟车程，去真理圣殿约 15–25 分钟。',
+        tags: ['屋顶泳池', '28㎡ 起', '健身房', '2022 开业'],
+        praise: '位置、清洁度、宽敞房间和屋顶泳池风评突出。',
+        watch: '临街房可能有噪音；早餐与隔音评价存在少量分歧。',
+        photos: [
+          ['https://amethysthotelpattaya.com/wp-content/uploads/2023/06/Amethyst-hotel-Pattaya-02-1.webp','外观'],
+          ['https://amethysthotelpattaya.com/wp-content/uploads/2023/06/Amethyst-hotel-Pattaya-22-1.webp','泳池'],
+          ['https://amethysthotelpattaya.com/wp-content/uploads/2023/06/Amethyst-hotel-Pattaya-Deluxe-Double01-1.webp','客房'],
+          ['https://amethysthotelpattaya.com/wp-content/uploads/2023/06/amethyst-pattaya-pool-1-1.jpg','空中泳池']
+        ]
+      },
+      {
+        name: 'Ibis Pattaya', nightly: 360, rating: '4.2 / 5', reviews: '1,271 条携程点评',
+        fit: '预算友好', fitClass: 'medium', ctrip: 'https://hotels.ctrip.com/hotels/1420025.html',
+        location: '靠近海滩路与 Terminal 21；去 Tiffany 约 150m，去码头需约 15–25 分钟车程。',
+        tags: ['近海滩', '室外泳池', '免费停车', '经济型'],
+        praise: '地段、价格和周边便利度评价稳定，适合把预算留给出海。',
+        watch: '房间与设施较基础；少量评价提到异味和隔音问题。',
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/0223q120009cpuua2CA59_W_1280_853_R5_Q70.jpg','泳池'],
+          ['https://dimg04.c-ctrip.com/images/220g0n000000ej0c20944_W_1280_853_R5_Q70.jpg','外观'],
+          ['https://dimg04.c-ctrip.com/images/020011200083c8bukAC76_W_1280_853_R5_Q70.jpg','客房'],
+          ['https://dimg04.c-ctrip.com/images/1mc6l12000d94swi788A4_W_1280_853_R5_Q70.jpg','早餐']
+        ]
+      }
+    ],
+    phuket: [
+      {
+        name: 'OZO Phuket', nightly: 820, rating: '4.5 / 5', reviews: '691 条携程点评',
+        fit: '卡塔综合首选', fitClass: 'good', ctrip: 'https://hotels.ctrip.com/hotels/35029089.html',
+        location: '卡塔海滩约 500m，对面夜市与 7-11；机场约 60–90 分钟，常见一日游可接送。',
+        tags: ['卡塔海滩', '双泳池', '夜市对面', '出海接送方便'],
+        praise: '清洁、睡眠、早餐和生活便利度评价稳定，交通最均衡。',
+        watch: '偏家庭度假氛围；中央空调温度偏低是偶见反馈。',
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/1mc1f12000r2zc2vj51B2_W_1280_853_R5_Q70.jpg','外观'],
+          ['https://dimg04.c-ctrip.com/images/20031b000001bop1vBA1B_W_1280_853_R5_Q70.jpg','大堂'],
+          ['https://dimg04.c-ctrip.com/images/200g1b000001bnl4v7454_W_1280_853_R5_Q70.jpg','客房'],
+          ['https://dimg04.c-ctrip.com/images/200t1b000001bn5h95BEB_W_1280_853_R5_Q70.jpg','泳池']
+        ]
+      },
+      {
+        name: 'Chanalai Garden Resort, Kata Beach', nightly: 650, rating: '4.4 / 5', reviews: '340 条携程点评',
+        fit: '海景性价比', fitClass: 'good', ctrip: 'https://hotels.ctrip.com/hotels/702039.html',
+        location: '卡塔海滩步行约 5–10 分钟，去 Kata Noi 也方便；机场约 60–90 分钟。',
+        tags: ['卡塔海景', '双泳池', '近 7-11', '出海接送方便'],
+        praise: '海景、早餐、服务和步行到海滩的便利度评价很好。',
+        watch: '山坡布局可能要换乘多部电梯；部分房间偏潮、设施稍旧。',
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/1mc4j12000d03j6ql8A42_W_1280_853_R5_Q70.jpg','外观'],
+          ['https://dimg04.c-ctrip.com/images/0204l1200088r6tjz94E7_W_1280_853_R5_Q70.jpg','大堂'],
+          ['https://dimg04.c-ctrip.com/images/0200l1200088rc0g167F0_W_1280_853_R5_Q70.jpg','客房'],
+          ['https://dimg04.c-ctrip.com/images/1mc0s12000cc1381n2B02_W_1280_853_R5_Q70.jpg','泳池']
+        ]
+      },
+      {
+        name: 'Impiana Private Villas Kata Noi', nightly: 3400, rating: '4.4 / 5', reviews: '43 条携程点评',
+        fit: '私密度假型', fitClass: 'medium', ctrip: 'https://hotels.ctrip.com/hotels/702731.html',
+        location: 'Kata Noi 悬崖上，步行至小卡塔海滩约 500m；机场约 70–90 分钟。',
+        tags: ['私人泳池', '悬崖海景', '仅 11 间', '情侣度假'],
+        praise: '海景、私人泳池、房间面积与私密感是核心好评。',
+        watch: '点评样本较少，设施有一定年份；坡地交通与价格都不适合纯观光型行程。',
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/0203l1200082ibfh98B28_W_1280_853_R5_Q70.jpg','海景'],
+          ['https://dimg04.c-ctrip.com/images/0223b12000cku660t889E_W_1280_853_R5_Q70.jpg','大堂'],
+          ['https://dimg04.c-ctrip.com/images/0225c120008uuf10o7077_W_1280_853_R5_Q70.jpg','客房'],
+          ['https://dimg04.c-ctrip.com/images/0205d1200082ia5yjF4AE_W_1280_853_R5_Q70.jpg','私人泳池']
+        ]
+      },
+      {
+        name: 'The Shore at Katathani · Adult Only', nightly: 4300, rating: '4.5 / 5', reviews: '465 条携程点评',
+        fit: '成人奢华首选', fitClass: 'medium', ctrip: 'https://hotels.ctrip.com/hotels/998378.html',
+        location: 'Kata Noi 海滩旁的山坡别墅；机场约 70–90 分钟，酒店内依赖接驳车。',
+        tags: ['仅限成人', '私人泳池别墅', '专享海滩', '日落海景'],
+        praise: '私密度、海景、独立泳池和服务获得大量好评，纪念日氛围强。',
+        watch: '价格最高且坡度大；更适合待在酒店，不适合每天高频外出。',
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/1mc1512000iuedt99DA4E_W_1280_853_R5_Q70.jpg','海景'],
+          ['https://dimg04.c-ctrip.com/images/02232120008tbclnmF448_W_1280_853_R5_Q70.jpg','大堂'],
+          ['https://dimg04.c-ctrip.com/images/20031a0000019k9nuD8CC_W_1280_853_R5_Q70.jpg','客房'],
+          ['https://dimg04.c-ctrip.com/images/200212000000t8a5973EB_W_1280_853_R5_Q70.jpg','私人泳池']
+        ]
+      }
+    ]
+  };
+
+  const dayPreviewData = [
+    ['https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1400&q=82','抵达曼谷 · 城市夜色'],
+    ['https://images.unsplash.com/photo-1655815917186-76a5e56b58d5?auto=format&fit=crop&w=1400&q=82','郑王庙与湄南河'],
+    ['https://images.unsplash.com/photo-1578367507788-a6f03f53aa94?auto=format&fit=crop&w=1400&q=82','芭提雅 · 真理圣殿'],
+    ['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=82','珊瑚岛 · 海滩慢游'],
+    ['https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=1400&q=82','热带花园与海岛转场'],
+    ['https://images.unsplash.com/photo-1533669955142-6a73332af4db?auto=format&fit=crop&w=1400&q=82','皮皮岛 · 安达曼海'],
+    ['https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1400&q=82','普吉老城与南洋色彩'],
+    ['https://images.unsplash.com/photo-1691576260411-f0a5c982bb75?auto=format&fit=crop&w=1400&q=82','曼谷唐人街 · 返程前夜']
+  ];
+
+  const todoItems = [
+    { phase: '先锁定', title: '预订上海 ⇄ 曼谷国际机票', note: '确认行李额、退改规则和实际抵达时刻' },
+    { phase: '先锁定', title: '预订 UTP → HKT、HKT → BKK', note: '回曼谷优先落地 BKK，避免跨机场' },
+    { phase: '先锁定', title: '预订三城酒店', note: '同口径比较含税、早餐与可取消价格' },
+    { phase: '提前准备', title: '购买泰国 eSIM / 电子卡', note: '确认手机支持 eSIM，保留安装二维码' },
+    { phase: '提前准备', title: '购买旅行保险', note: '覆盖医疗、延误和浮潜等水上活动' },
+    { phase: '提前准备', title: '预订皮皮岛团与接送', note: '确认卡塔区接送、国家公园费和天气退改' },
+    { phase: '提前准备', title: '预订重点门票', note: '真理圣殿、东芭乐园；大皇宫现场购票即可' },
+    { phase: '出发前 3 天', title: '填写 TDAC 电子入境卡', note: '只使用泰国移民局官方免费入口' },
+    { phase: '出发前 3 天', title: '下载离线凭证', note: '机票、酒店、保险、接送与护照复印件' },
+    { phase: '临出发', title: '准备支付方式与泰铢', note: '银行卡 + 移动支付 + 少量现金组合' },
+    { phase: '临出发', title: '打包寺庙与雨季用品', note: '遮肩过膝衣物、折叠伞、防水袋、防晒' },
+    { phase: '临出发', title: '复核天气、海况和航站楼', note: '出海前一晚确认；国际航班提前 3 小时' }
+  ];
+
+  function cityNights(city) {
+    if (city === 'bangkok') return outboundIndex === 2 ? 2 : 3;
+    return 2;
+  }
+
+  function selectedHotel(city) {
+    return hotelChoices[city][selectedHotels[city]];
+  }
+
+  function hotelRoomTotal() {
+    return Object.keys(hotelChoices).reduce((sum, city) => {
+      return sum + selectedHotel(city).nightly * cityNights(city);
+    }, 0);
+  }
+
+  function renderDayPreviews() {
+    dayCards.forEach((card, index) => {
+      if (card.querySelector('.dayPreview')) return;
+      const [src, caption] = dayPreviewData[index];
+      const figure = document.createElement('figure');
+      figure.className = 'dayPreview';
+      figure.innerHTML = `<img src="${src}" alt="${caption}" loading="lazy"><figcaption>${caption} · 图片预览</figcaption>`;
+      card.querySelector('.dayItems').before(figure);
+    });
+  }
+
+  function updateStayNames() {
+    const bangkok = selectedHotel('bangkok').name;
+    const pattaya = selectedHotel('pattaya').name;
+    const phuket = selectedHotel('phuket').name;
+    dayCards[0].querySelector('.dayTitle > span').textContent = `住宿：${bangkok} · 第 1 晚`;
+    dayCards[1].querySelector('.dayTitle > span').textContent = `住宿：${bangkok} · 第 ${outboundIndex === 2 ? 1 : 2} 晚`;
+    dayCards[2].querySelector('.dayTitle > span').textContent = `住宿：${pattaya} · 第 1 晚`;
+    dayCards[3].querySelector('.dayTitle > span').textContent = `住宿：${pattaya} · 第 2 晚`;
+    dayCards[4].querySelector('.dayTitle > span').textContent = `住宿：${phuket} · 第 1 晚`;
+    dayCards[5].querySelector('.dayTitle > span').textContent = `住宿：${phuket} · 第 2 晚`;
+    dayCards[6].querySelector('.dayTitle > span').textContent = `住宿：${bangkok} · 第 ${outboundIndex === 2 ? 2 : 3} 晚`;
+  }
+
+  function renderHotels() {
+    const cityMeta = {
+      bangkok: ['01', '曼谷 Bangkok', outboundIndex === 2 ? '10.02–03 / 10.07–08 · 2 晚' : '10.01–03 / 10.07–08 · 3 晚'],
+      pattaya: ['02', '芭提雅 Pattaya', '10.03–05 · 2 晚'],
+      phuket: ['03', '普吉 · 卡塔 Kata', '10.05–07 · 2 晚 · 已排除芭东']
+    };
+    const hotelGrid = document.querySelector('.hotelGrid');
+    if (!document.querySelector('.hotelChoiceNote')) {
+      document.querySelector('.hotelGrid').insertAdjacentHTML('beforebegin', `
+        <div class="hotelChoiceNote"><span><strong>点击整张酒店卡即可选择</strong> · 小图可切换外观、大堂、房间和泳池预览</span><span>价格为国庆预算占位，携程成交价以结算页为准</span></div>`);
+    }
+
+    hotelGrid.innerHTML = Object.entries(hotelChoices).map(([city, hotels]) => {
+      const [index, title, period] = cityMeta[city];
+      return `<section class="hotelCityGroup" data-city="${city}">
+        <div class="hotelCityHead"><span>${index}</span><h3>${title}</h3><p>${period}</p></div>
+        <div class="hotelOptions">${hotels.map((hotel, hotelIndex) => {
+          const selected = selectedHotels[city] === hotelIndex;
+          const tripCost = hotel.nightly * cityNights(city);
+          return `<article class="hotelChoice ${selected ? 'selected' : ''}" data-city="${city}" data-index="${hotelIndex}" tabindex="0" role="button" aria-pressed="${selected}">
+            <span class="hotelSelectedMark">${selected ? '✓ 当前选择' : '选择这家'}</span>
+            <figure class="hotelGalleryMain"><img src="${hotel.photos[0][0]}" alt="${hotel.name} ${hotel.photos[0][1]}" loading="lazy"><figcaption>${hotel.photos[0][1]}</figcaption></figure>
+            <div class="hotelGalleryStrip">${hotel.photos.map((photo, photoIndex) => `<button class="hotelThumb ${photoIndex === 0 ? 'active' : ''}" type="button" data-photo="${photoIndex}" aria-label="查看${photo[1]}"><img src="${photo[0]}" alt="" loading="lazy"><span>${photo[1]}</span></button>`).join('')}</div>
+            <div class="hotelChoiceBody">
+              <div class="hotelChoiceTop"><span>${city.toUpperCase()}</span><span class="hotelFit ${hotel.fitClass}">${hotel.fit}</span></div>
+              <h4>${hotel.name}</h4><p class="hotelLocation">${hotel.location}</p>
+              <div class="hotelCost"><strong>${yuan(hotel.nightly)} / 间夜</strong><span>${cityNights(city)} 晚约 ${yuan(tripCost)}</span></div>
+              <div class="hotelTags">${hotel.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
+              <div class="hotelReview"><div class="hotelReviewHead"><strong>${hotel.rating}</strong><span>${hotel.reviews}</span></div><p><b>常见好评：</b>${hotel.praise}</p><p><b>需要留意：</b>${hotel.watch}</p></div>
+              <div class="hotelChoiceActions"><span class="hotelSelectText">${selected ? '已计入日程与预算' : '点击选择并更新预算'}</span><a class="hotelBook" href="${hotel.ctrip}" target="_blank" rel="noreferrer">携程预订 ↗</a></div>
+            </div>
+          </article>`;
+        }).join('')}</div></section>`;
+    }).join('');
+
+    hotelGrid.querySelectorAll('.hotelChoice').forEach(card => {
+      const choose = () => {
+        selectedHotels[card.dataset.city] = Number(card.dataset.index);
+        try { localStorage.setItem('thailandSelectedHotels', JSON.stringify(selectedHotels)); } catch {}
+        renderHotels();
+        updateBudget();
+      };
+      card.addEventListener('click', event => {
+        if (event.target.closest('.hotelBook') || event.target.closest('.hotelThumb')) return;
+        choose();
+      });
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(); }
+      });
+      card.querySelectorAll('.hotelThumb').forEach(button => button.addEventListener('click', event => {
+        event.stopPropagation();
+        const hotel = hotelChoices[card.dataset.city][Number(card.dataset.index)];
+        const photo = hotel.photos[Number(button.dataset.photo)];
+        card.querySelector('.hotelGalleryMain img').src = photo[0];
+        card.querySelector('.hotelGalleryMain img').alt = `${hotel.name} ${photo[1]}`;
+        card.querySelector('.hotelGalleryMain figcaption').textContent = photo[1];
+        card.querySelectorAll('.hotelThumb').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+      }));
+    });
+    updateStayNames();
+  }
+
+  function updateReturnPlan() {
+    const dayNo = outboundIndex === 2 ? 'DAY 07' : 'DAY 08';
+    if (returnIndex === 0) {
+      eighthDayTitle.innerHTML = `<p>${dayNo} · 曼谷 → 上海</p><h3>早餐后从容返程</h3>`;
+      eighthDayItems.innerHTML = `
+        <div class="dayItem"><time>08:00–09:00</time><strong>早餐与退房</strong><p>确认 BKK、航站楼和托运行李额度。</p></div>
+        <div class="dayItem"><time>09:30</time><strong>酒店 → BKK</strong><p>乘机场快线或 Grab；国庆建议为拥堵留出额外缓冲。</p></div>
+        <div class="dayItem"><time>10:30–12:30</time><strong>值机、出境与午餐</strong><p>最晚提前 3 小时到机场，不再安排市区景点。</p></div>
+        <div class="dayItem"><time>13:35–18:55</time><strong>中国东方航空 MU542</strong><p>BKK → PVG，抵达后预留入境与取行李时间。</p></div>`;
+    } else {
+      eighthDayTitle.innerHTML = `<p>${dayNo} · 曼谷 → 上海</p><h3>保留半天，再去机场</h3>`;
+      eighthDayItems.innerHTML = `
+        <div class="dayItem"><time>08:00–09:00</time><strong>早餐、退房与寄存</strong><p>轻装外出，先确认 18:25 班次仍按计划执行。</p></div>
+        <div class="dayItem"><time>10:00–11:30</time><strong>Jim Thompson House</strong><p>门票约 ฿200｜约 1.5 小时；雨天也适合。</p></div>
+        <div class="dayItem"><time>11:45–14:00</time><strong>午餐、取行李</strong><p>不再增加远距离景点，14:30 前离开市区。</p></div>
+        <div class="dayItem"><time>14:30 / 18:25–23:55</time><strong>前往 BKK / 晚班返沪</strong><p>至少提前 3 小时到机场；23:55 抵达浦东。</p></div>`;
+    }
+  }
+
+  function renderTodo() {
+    if (document.querySelector('.todoSection')) return;
+    document.querySelector('.readySection').insertAdjacentHTML('beforebegin', `
+      <section class="todoSection section" id="todo">
+        <div class="sectionHead"><div><p class="sectionNo">第六部分 · 待办</p><h2>从订票开始，<br>一件件准备</h2></div><p class="sectionLead">勾选进度会保存在这台设备的浏览器里。先锁交通和住宿，再处理电子卡、保险与入境资料。</p></div>
+        <div class="todoOverview"><div><div class="todoProgressTop"><strong>0 / ${todoItems.length}</strong><span>准备进度</span></div><div class="todoTrack"><i></i></div></div><button class="todoReset" type="button">清空勾选</button></div>
+        <div class="todoGrid">${[...new Set(todoItems.map(item => item.phase))].map((phase, phaseIndex) => `<section class="todoPhase"><div class="todoPhaseHead"><span>0${phaseIndex + 1}</span><h3>${phase}</h3></div>${todoItems.map((item, index) => item.phase === phase ? `<label class="todoItem"><input type="checkbox" data-index="${index}"><span class="todoCheck">✓</span><strong>${item.title}</strong><small>${item.note}</small></label>` : '').join('')}</section>`).join('')}</div>
+      </section>`);
+    const navTodo = document.createElement('a');
+    navTodo.href = '#todo'; navTodo.textContent = '待办';
+    document.querySelector('.navLinks')?.append(navTodo);
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('thailandTodo') || '[]'); } catch {}
+    const boxes = [...document.querySelectorAll('.todoItem input')];
+    boxes.forEach(box => {
+      box.checked = saved.includes(Number(box.dataset.index));
+      box.addEventListener('change', () => {
+        const checked = boxes.filter(item => item.checked).map(item => Number(item.dataset.index));
+        try { localStorage.setItem('thailandTodo', JSON.stringify(checked)); } catch {}
+        updateTodoProgress();
+      });
+    });
+    document.querySelector('.todoReset').addEventListener('click', () => {
+      boxes.forEach(box => { box.checked = false; });
+      try { localStorage.removeItem('thailandTodo'); } catch {}
+      updateTodoProgress();
+    });
+    updateTodoProgress();
+  }
+
+  function updateTodoProgress() {
+    const boxes = [...document.querySelectorAll('.todoItem input')];
+    const completed = boxes.filter(box => box.checked).length;
+    document.querySelector('.todoProgressTop strong').textContent = `${completed} / ${boxes.length}`;
+    document.querySelector('.todoTrack i').style.width = `${boxes.length ? completed / boxes.length * 100 : 0}%`;
+  }
+
+  function getExportState() {
+    const flight = groupIndex => {
+      const card = groups[groupIndex].querySelector('.flightCard.selected');
+      return {
+        name: card.querySelector('h4').textContent,
+        date: card.querySelector('.flightTop span').textContent,
+        time: card.querySelector('.flightTime').textContent,
+        route: card.querySelector('.routeCode').textContent
+      };
+    };
+    return {
+      outbound: flight(0),
+      returning: flight(1),
+      hotels: [
+        ['曼谷', selectedHotel('bangkok').name, `${cityNights('bangkok')} 晚`],
+        ['芭提雅', selectedHotel('pattaya').name, '2 晚'],
+        ['普吉·卡塔', selectedHotel('phuket').name, '2 晚']
+      ],
+      period: outboundIndex === 2 ? '2026.10.02 — 10.08' : '2026.10.01 — 10.08',
+      people: travelers === 2 ? '2 人同行·房费分摊' : '1 人独行',
+      total: document.querySelector('.budgetTotal strong').textContent,
+      range: document.querySelector('.budgetTotal small').textContent
+    };
+  }
+
+  function updatePrintSelection(state = getExportState()) {
+    let sheet = document.querySelector('.printSelection');
+    if (!sheet) {
+      sheet = document.createElement('section');
+      sheet.className = 'printSelection';
+      sheet.setAttribute('aria-label', '已选行程摘要');
+      document.querySelector('.statusStrip').insertAdjacentElement('afterend', sheet);
+    }
+    sheet.innerHTML = `
+      <div><span>TRAVEL DATES</span><strong>${state.period}</strong><small>${state.people}</small></div>
+      <div><span>OUTBOUND</span><strong>${state.outbound.name}</strong><small>${state.outbound.date} · ${state.outbound.time}</small></div>
+      <div><span>RETURN</span><strong>${state.returning.name}</strong><small>${state.returning.date} · ${state.returning.time}</small></div>
+      <div><span>STAYS</span><strong>${state.hotels.map(item => item[1]).join(' / ')}</strong><small>${state.hotels.map(item => `${item[0]} ${item[2]}`).join(' · ')}</small></div>
+      <div><span>ESTIMATED BUDGET</span><strong>${state.total} / 人</strong><small>${state.range}</small></div>
+      <div><span>EXPORT NOTE</span><strong>仅保留已选航班与酒店</strong><small>价格和时刻仍以最终出票、下单页面为准</small></div>`;
+  }
+
+  function updateExportStateViews() {
+    const dock = document.querySelector('.exportDock');
+    if (!dock) return;
+    const state = getExportState();
+    dock.querySelector('small').textContent = `${state.period} · ${state.total} / 人`;
+    const picks = document.querySelector('.exportPicks');
+    if (picks) {
+      picks.innerHTML = `
+        <div class="exportPick"><span>去程航班</span><strong>${state.outbound.name}</strong><small>${state.outbound.date} · ${state.outbound.time}<br>${state.outbound.route}</small></div>
+        <div class="exportPick"><span>回程航班</span><strong>${state.returning.name}</strong><small>${state.returning.date} · ${state.returning.time}<br>${state.returning.route}</small></div>
+        <div class="exportPick exportHotels"><span>住宿选择</span><ul>${state.hotels.map(item => `<li><b>${item[0]} · ${item[2]}</b>${item[1]}</li>`).join('')}</ul></div>`;
+    }
+    const budget = document.querySelector('.exportBudgetLine');
+    if (budget) budget.innerHTML = `<span>${state.people}<br>${state.range}</span><strong>${state.total} / 人</strong>`;
+    updatePrintSelection(state);
+  }
+
+  function renderExportTools() {
+    const heroButton = document.querySelector('.ghostButton');
+    heroButton.textContent = '确认方案 / 导出 PDF';
+    heroButton.setAttribute('type', 'button');
+    heroButton.setAttribute('aria-haspopup', 'dialog');
+    document.body.insertAdjacentHTML('beforeend', `
+      <aside class="exportDock" aria-label="导出当前旅行方案">
+        <div><strong>这版行程选好了吗？</strong><small>按当前航班、酒店和预算生成</small></div>
+        <button type="button">预览并导出 PDF</button>
+      </aside>
+      <div class="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle" aria-hidden="true">
+        <section class="exportDialog">
+          <div class="exportModalHead"><div><span>FINAL CHECK</span><h2 id="exportTitle">把这版行程收好</h2><p>先核对当前选择，再生成只属于这一版的旅行 PDF。</p></div><button class="exportClose" type="button" aria-label="关闭">×</button></div>
+          <div class="exportPicks"></div>
+          <div class="exportBudgetLine"></div>
+          <p class="exportHint">导出时会保留完整日程、景色预览、已选酒店、预算和待办；未选择的航班与酒店备选会自动隐藏。点击后，在系统打印窗口中将目标打印机选择为“存储为 PDF”。</p>
+          <div class="exportActions"><button class="exportCancel" type="button">继续调整</button><button class="exportConfirm" type="button">打开 PDF 导出</button></div>
+        </section>
+      </div>`);
+    const modal = document.querySelector('.exportModal');
+    const confirm = modal.querySelector('.exportConfirm');
+    let lastFocus = null;
+    const open = () => {
+      lastFocus = document.activeElement;
+      updateExportStateViews();
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('exportModalOpen');
+      modal.querySelector('.exportClose').focus();
+    };
+    const close = () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('exportModalOpen');
+      lastFocus?.focus();
+    };
+    heroButton.addEventListener('click', open);
+    document.querySelector('.exportDock button').addEventListener('click', open);
+    modal.querySelector('.exportClose').addEventListener('click', close);
+    modal.querySelector('.exportCancel').addEventListener('click', close);
+    modal.addEventListener('click', event => { if (event.target === modal) close(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) close(); });
+    window.addEventListener('beforeprint', () => updatePrintSelection());
+    confirm.addEventListener('click', async () => {
+      confirm.disabled = true;
+      confirm.textContent = '正在整理图片…';
+      updatePrintSelection();
+      [...document.images].forEach(img => { img.loading = 'eager'; });
+      const pending = [...document.images].filter(img => !img.complete).map(img => new Promise(resolve => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      }));
+      await Promise.race([Promise.all(pending), new Promise(resolve => setTimeout(resolve, 2200))]);
+      close();
+      const oldTitle = document.title;
+      document.title = `泰国旅行计划_${outboundIndex === 2 ? '2026-10-02' : '2026-10-01'}至10-08`;
+      confirm.disabled = false;
+      confirm.textContent = '打开 PDF 导出';
+      setTimeout(() => window.print(), 80);
+      window.addEventListener('afterprint', () => { document.title = oldTitle; }, { once: true });
+    });
+    updateExportStateViews();
+  }
+
+  function updateDeparturePlan() {
+    const startsOct2 = outboundIndex === 2;
+    const routePeriod = document.querySelector('.routeLine article:first-child p');
+    const cityBar = document.querySelector('.city1');
+
+    document.body.classList.toggle('depart-oct2', startsOct2);
+    dayCards[0].hidden = startsOct2;
+    routePeriod.textContent = startsOct2 ? '10.02–03 · 1 晚' : '10.01–03 · 2 晚';
+    cityBar.textContent = startsOct2 ? '1 晚' : '2 晚';
+    document.querySelector('.tripFacts div:first-child strong').textContent = startsOct2
+      ? '10 月 2 日 — 8 日'
+      : '10 月 1 日 — 8 日';
+    document.querySelector('.heroContent h1 em').textContent = startsOct2
+      ? '慢慢玩七天'
+      : '慢慢玩八天';
+    document.querySelector('footer > span').textContent = startsOct2
+      ? '2026 年 10 月 2—8 日'
+      : '2026 年 10 月 1—8 日';
+
+    dayLabels.forEach((label, index) => {
+      label.textContent = originalDayLabels[index];
+      if (startsOct2 && index > 0) {
+        label.textContent = label.textContent.replace(/^DAY \d+/, `DAY ${String(index).padStart(2, '0')}`);
+      }
+    });
+
+    firstDayTitle.innerHTML = originals.firstDayTitle;
+    firstDayItems.innerHTML = originals.firstDayItems;
+    secondDayTitle.innerHTML = originals.secondDayTitle;
+    secondDayStay.textContent = originals.secondDayStay;
+    secondDayItems.innerHTML = originals.secondDayItems;
+    seventhDayStay.textContent = originals.seventhDayStay;
+
+    if (outboundIndex === 1) {
+      firstDayTitle.innerHTML = '<p>DAY 01 · 上海 → 曼谷</p><h3>夜航出发</h3>';
+      firstDayItems.innerHTML = `
+        <div class="dayItem"><time>17:30</time><strong>抵达浦东机场</strong><p>国庆首日建议至少提前 3 小时完成值机与出境。</p></div>
+        <div class="dayItem"><time>20:50–00:25 +1</time><strong>吉祥航空 HO1351</strong><p>夜间直飞曼谷，飞机上尽量休息。</p></div>
+        <div class="dayItem"><time>01:10</time><strong>机场 → 酒店</strong><p>入境后乘 Grab / 机场出租车，夜间车程约 40–55 分钟。</p></div>
+        <div class="dayItem"><time>约 02:00</time><strong>凌晨入住</strong><p>房间需从 10 月 1 日订起，并提前备注晚到。</p></div>`;
+    }
+
+    if (startsOct2) {
+      secondDayTitle.innerHTML = '<p>DAY 01 · 上海 → 曼谷</p><h3>抵达曼谷，轻松看河岸</h3>';
+      secondDayStay.textContent = '住宿：Eastin Grand Hotel Sathorn · 第 1 晚';
+      secondDayItems.innerHTML = `
+        <div class="dayItem"><time>04:30</time><strong>抵达浦东机场</strong><p>预留约 3 小时完成值机与出境。</p></div>
+        <div class="dayItem"><time>07:30–11:05</time><strong>泰国航空 TG663</strong><p>抵达 BKK 后办理入境并领取行李。</p></div>
+        <div class="dayItem"><time>12:30–15:00</time><strong>机场 → 酒店</strong><p>寄存行李或入住，午餐后稍作休息。</p></div>
+        <div class="dayItem"><time>16:00–20:30</time><strong>郑王庙外观 + 湄南河 + ICONSIAM</strong><p>不再安排上午的大皇宫路线；根据入境速度灵活调整。</p></div>`;
+      seventhDayStay.textContent = '住宿：Eastin Grand Hotel Sathorn · 第 2 晚';
+    }
+    updateReturnPlan();
+    renderHotels();
+  }
+
+  function updateBudget() {
+    const international = 3800 + outboundDeltas[outboundIndex] + returnDeltas[returnIndex];
+    const hotel = Math.round(hotelRoomTotal() / (travelers === 2 ? 2 : 1));
+    const total = international + 800 + hotel + 1300 + 900 + 1150 + 250;
+    const totalBox = document.querySelector('.budgetTotal');
+    totalBox.querySelector('strong').textContent = yuan(total);
+    totalBox.querySelector('small').textContent = '合理区间 ' + yuan(total * .9) + '–' + yuan(total * 1.17);
+    const rows = [...document.querySelectorAll('.budgetRows > div')];
+    rows[0].querySelector('b').textContent = yuan(international);
+    rows[0].querySelector('i').style.width = (international / total * 100) + '%';
+    rows[2].querySelector('span').textContent = outboundIndex === 2 ? '6 晚住宿' : '7 晚住宿';
+    rows[2].querySelector('b').textContent = yuan(hotel);
+    rows[2].querySelector('i').style.width = (hotel / total * 100) + '%';
+    document.querySelector('.tripFacts div:last-child strong').textContent = '约 ' + yuan(total) + ' / 人';
+    updateExportStateViews();
+  }
+
+  groups.forEach((group, groupIndex) => {
+    const cards = [...group.querySelectorAll('.flightCard')];
+    cards.forEach((card, cardIndex) => card.addEventListener('click', () => {
+      cards.forEach(item => {
+        item.classList.remove('selected');
+        item.setAttribute('aria-pressed', 'false');
+        item.querySelector('.selectMark').textContent = '选择此班';
+      });
+      card.classList.add('selected');
+      card.setAttribute('aria-pressed', 'true');
+      card.querySelector('.selectMark').textContent = '✓ 已选';
+      summary[groupIndex].textContent = card.querySelector('h4').textContent;
+      if (groupIndex === 0) {
+        outboundIndex = cardIndex;
+        updateDeparturePlan();
+      }
+      if (groupIndex === 1) {
+        returnIndex = cardIndex;
+        updateReturnPlan();
+      }
+      updateBudget();
+    }));
+  });
+
+  const travelerButtons = [...document.querySelectorAll('.travelerToggle button')];
+  travelerButtons.forEach((button, index) => button.addEventListener('click', () => {
+    travelerButtons.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    travelers = index === 0 ? 2 : 1;
+    updateBudget();
+  }));
+
+  try {
+    const savedHotels = JSON.parse(localStorage.getItem('thailandSelectedHotels') || 'null');
+    if (savedHotels) {
+      Object.keys(selectedHotels).forEach(city => {
+        const index = Number(savedHotels[city]);
+        if (Number.isInteger(index) && hotelChoices[city][index]) selectedHotels[city] = index;
+      });
+    }
+  } catch {}
+  renderDayPreviews();
+  const phuketArrivalItem = dayCards[4].querySelectorAll('.dayItem')[3];
+  phuketArrivalItem.querySelector('strong').textContent = '卡塔入住与海边散步';
+  phuketArrivalItem.querySelector('p').textContent = '从 HKT 前往卡塔约 60–90 分钟；只安排轻松晚餐，为次日出海留体力。';
+  renderTodo();
+  renderExportTools();
+  updateDeparturePlan();
+  updateBudget();
+})();
+</script></body></html>
