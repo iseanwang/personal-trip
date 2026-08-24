@@ -2224,7 +2224,7 @@ body.exportModalOpen { overflow: hidden; }
   let outboundIndex = 2;
   let returnIndex = 0;
   let travelers = 2;
-  let selectedHotels = { bangkok: 0, pattaya: 0, phuket: 0 };
+  let selectedHotels = { bangkok: 0, pattaya: 2, phuket: 0 };
   let pattayaMode = 'visit';
   let pattayaTransferMode = 'bkk-taxi';
 
@@ -2308,11 +2308,12 @@ body.exportModalOpen { overflow: hidden; }
     pattaya: [
       {
         name: 'Amethyst Hotel Pattaya', nightly: 560, rating: '9.3 / 10', reviews: '177 条 Trip.com 点评',
-        fit: '综合首选', fitClass: 'good', ctrip: 'https://hotels.ctrip.com/hotels/94011000.html',
-        location: '市中心，去 Bali Hai 码头约 10–15 分钟车程，去真理圣殿约 15–25 分钟。',
-        tags: ['屋顶泳池', '28㎡ 起', '健身房', '2022 开业'],
+        fit: '夜生活均衡', fitClass: 'good', ctrip: 'https://hotels.ctrip.com/hotels/94011000.html',
+        location: '市中心，Tree Town 夜市约 470m；去真理圣殿约 15–25 分钟车程。',
+        tags: ['Tree Town 约 470m', '屋顶泳池', '28㎡ 起', '2022 开业'],
         praise: '位置、清洁度、宽敞房间和屋顶泳池风评突出。',
         watch: '临街房可能有噪音；早餐与隔音评价存在少量分歧。',
+        nightMarket: { name: 'Tree Town Night Market', walk: '步行约 6–8 分钟', budget: '晚餐与小吃约 ฿300–600 / 人', map: 'https://www.google.com/maps/search/?api=1&query=Tree+Town+Night+Market+Pattaya', note: '露天小吃、音乐与酒吧氛围更强，回酒店方便，但晚上会比较热闹。' },
         photos: [
           ['https://amethysthotelpattaya.com/wp-content/uploads/2023/06/Amethyst-hotel-Pattaya-02-1.webp','外观'],
           ['https://amethysthotelpattaya.com/wp-content/uploads/2023/06/Amethyst-hotel-Pattaya-22-1.webp','泳池'],
@@ -2323,15 +2324,46 @@ body.exportModalOpen { overflow: hidden; }
       {
         name: 'Ibis Pattaya', nightly: 360, rating: '4.2 / 5', reviews: '1,271 条携程点评',
         fit: '预算友好', fitClass: 'medium', ctrip: 'https://hotels.ctrip.com/hotels/1420025.html',
-        location: '靠近海滩路与 Terminal 21；去 Tiffany 约 150m，去码头需约 15–25 分钟车程。',
-        tags: ['近海滩', '室外泳池', '免费停车', '经济型'],
+        location: '靠近 Marina Night Market、海滩路与 Terminal 21；去真理圣殿和北芭提雅车站都较顺。',
+        tags: ['近 Marina 夜市', '近海滩', '室外泳池', '经济型'],
         praise: '地段、价格和周边便利度评价稳定，适合把预算留给曼谷购物。',
         watch: '房间与设施较基础；少量评价提到异味和隔音问题。',
+        nightMarket: { name: 'Marina Night Market', walk: '步行约 5–8 分钟', budget: '晚餐与小吃约 ฿300–500 / 人', map: 'https://www.google.com/maps/search/?api=1&query=Marina+Night+Market+Pattaya', note: '环境整齐，周末有小吃和活动；更像商场夜市，本地摊贩感较弱。' },
         photos: [
           ['https://dimg04.c-ctrip.com/images/0223q120009cpuua2CA59_W_1280_853_R5_Q70.jpg','泳池'],
           ['https://dimg04.c-ctrip.com/images/220g0n000000ej0c20944_W_1280_853_R5_Q70.jpg','外观'],
           ['https://dimg04.c-ctrip.com/images/020011200083c8bukAC76_W_1280_853_R5_Q70.jpg','客房'],
           ['https://dimg04.c-ctrip.com/images/1mc6l12000d94swi788A4_W_1280_853_R5_Q70.jpg','早餐']
+        ]
+      },
+      {
+        name: 'Health Land Resort & Spa', nightly: 520, rating: '4.4 / 5', reviews: '1,488 条携程点评',
+        fit: '夜市最近 · 默认', fitClass: 'good', ctrip: 'https://hotels.ctrip.com/hotels/24529197.html',
+        location: 'Thepprasit Night Market 约 230m，步行 3–5 分钟；靠近 Sukhumvit 主干道，次日包车转场方便。',
+        tags: ['Thepprasit 约 230m', '双室外泳池', '酒店 SPA', '32㎡ 起'],
+        praise: '房间宽敞、花园泳池、SPA 和服务是高频好评，步行去夜市最省心。',
+        watch: '不靠海滩；去真理圣殿要跨城打车，建议按“真理圣殿 → Terminal 21 → 酒店”顺序走。',
+        nightMarket: { name: 'Thepprasit Night Market', walk: '步行约 3–5 分钟', budget: '晚餐与小吃约 ฿300–600 / 人', map: 'https://www.google.com/maps/search/?api=1&query=Thepprasit+Night+Market+Pattaya', note: '10 月 4 日是周日，适合 18:00 后去吃小吃、逛服饰和伴手礼摊位。' },
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/1mc2u12000r3sokfuD6B7_W_1280_853_R5_Q70.jpg','花园泳池'],
+          ['https://dimg04.c-ctrip.com/images/1mc5l12000aolf5ovD923_W_1280_853_R5_Q70.jpg','大堂'],
+          ['https://dimg04.c-ctrip.com/images/02002120008crvesy63EA_W_1280_853_R5_Q70.jpg','客房'],
+          ['https://dimg04.c-ctrip.com/images/1mc4x12000d5t5nroE563_W_1280_853_R5_Q70.jpg','庭院泳池']
+        ]
+      },
+      {
+        name: 'Somerset Pattaya', nightly: 680, rating: '4.6 / 5', reviews: '2,697 条携程点评',
+        fit: '品质位置均衡', fitClass: 'good', ctrip: 'https://hotels.ctrip.com/hotels/102012688.html',
+        location: '雅城夜市约 202m、Tree Town 约 358m；就在 Central Pattaya 对面，购物、海滩和夜生活都方便。',
+        tags: ['夜市约 200–360m', '对面 Central', '屋顶泳池', '35㎡ 起'],
+        praise: '位置、新设施、宽敞房间和屋顶泳池口碑稳定，适合只住一晚又不想降低住宿品质。',
+        watch: '通常比 Health Land 与 Amethyst 贵；中心区周日晚上可能拥堵，低楼层要留意噪音。',
+        nightMarket: { name: 'Tree Town Night Market', walk: '步行约 5–6 分钟', budget: '晚餐与小吃约 ฿300–600 / 人', map: 'https://www.google.com/maps/search/?api=1&query=Tree+Town+Night+Market+Pattaya', note: '可先在对面 Central Pattaya 购物，再步行去 Tree Town；比传统夜市更偏音乐和夜生活。' },
+        photos: [
+          ['https://dimg04.c-ctrip.com/images/0226312000lbq3aqg362A_W_1280_853_R5_Q70.jpg','外观'],
+          ['https://dimg04.c-ctrip.com/images/0203x12000a6s809a79E2_W_1280_853_R5_Q70.jpg','大堂'],
+          ['https://images.trvl-media.com/lodging/89000000/88750000/88741200/88741127/29846060.jpg?h=800&impolicy=fcrop&quality=medium&w=1200','客房'],
+          ['https://dimg04.c-ctrip.com/images/1mc4012000knggmp79DD6_W_1280_853_R5_Q70.jpg','屋顶泳池']
         ]
       }
     ],
@@ -2490,6 +2522,10 @@ body.exportModalOpen { overflow: hidden; }
     return hotelChoices[city][selectedHotels[city]];
   }
 
+  function selectedPattayaMarket() {
+    return selectedHotel('pattaya').nightMarket;
+  }
+
   function hotelRoomTotal() {
     return Object.keys(hotelChoices).reduce((sum, city) => {
       return sum + selectedHotel(city).nightly * cityNights(city);
@@ -2639,12 +2675,12 @@ body.exportModalOpen { overflow: hidden; }
     const routeShopping = document.querySelector('.routeShopping');
     if (routeShopping) {
       routeShopping.querySelector('span').textContent = visiting ? '10.04 · 芭提雅' : '10.04 · 曼谷';
-      routeShopping.querySelector('strong').textContent = visiting ? 'Terminal 21 Pattaya' : 'Chatuchak + Or Tor Kor';
+      routeShopping.querySelector('strong').textContent = visiting ? selectedPattayaMarket().name : 'Chatuchak + Or Tor Kor';
       routeShopping.querySelector('p').textContent = visiting
-        ? '曼谷转场后在城北完成午餐、补给和泰国本土品牌购物，再去真理圣殿。'
+        ? `${selectedPattayaMarket().walk}｜${selectedPattayaMarket().note}`
         : '周日上午逛周末市场，中午去 Or Tor Kor 吃饭，下午到 Ari 咖啡和小店慢慢走。';
       routeShopping.querySelector('a').href = visiting
-        ? 'https://www.google.com/maps/search/?api=1&query=Terminal+21+Pattaya'
+        ? selectedPattayaMarket().map
         : 'https://www.google.com/maps/search/?api=1&query=Chatuchak+Weekend+Market';
     }
     document.querySelector('.heroIntro').textContent = visiting
@@ -2674,7 +2710,7 @@ body.exportModalOpen { overflow: hidden; }
         <div class="phuketModeBox"><div class="phuketModeCopy"><strong>普吉方案已确定</strong><small></small></div><span class="confirmedChoice">✓ 2 晚纯度假 · 不出海</span></div>
         <div class="shoppingStops">
           <article class="shoppingStop"><span>10.02 · 曼谷</span><strong>ICONSIAM + SookSiam</strong><p>17:00 后到，逛泰国品牌、伴手礼和室内水上市场；营业至 22:00。</p><a href="https://www.google.com/maps/search/?api=1&query=ICONSIAM" target="_blank" rel="noreferrer">地图 ↗</a></article>
-          <article class="shoppingStop routeShopping"><span>10.04 · 芭提雅</span><strong>Terminal 21 Pattaya</strong><p>曼谷转场后在城北完成午餐、补给和泰国本土品牌购物，再去真理圣殿。</p><a href="https://www.google.com/maps/search/?api=1&query=Terminal+21+Pattaya" target="_blank" rel="noreferrer">地图 ↗</a></article>
+          <article class="shoppingStop routeShopping"><span>10.04 · 芭提雅</span><strong>Thepprasit Night Market</strong><p>步行约 3–5 分钟｜周日晚上去吃小吃、逛服饰和伴手礼摊位。</p><a href="https://www.google.com/maps/search/?api=1&query=Thepprasit+Night+Market+Pattaya" target="_blank" rel="noreferrer">地图 ↗</a></article>
           <article class="shoppingStop"><span>10.03 · 曼谷</span><strong>Jim Thompson + Siam / MBK</strong><p>上午走王宫寺庙线，下午把博物馆、BACC 与商场串在同一条 BTS 线上。</p><a href="https://www.google.com/maps/search/?api=1&query=MBK+Center+Bangkok" target="_blank" rel="noreferrer">地图 ↗</a></article>
           <article class="shoppingStop"><span>10.06 · 卡塔</span><strong>Kata Night Market</strong><p>仅住 OZO / Chanalai 时顺路去；住私泳别墅就留在酒店看日落、吃晚餐。</p><a href="https://www.google.com/maps/search/?api=1&query=Kata+Night+Market" target="_blank" rel="noreferrer">地图 ↗</a></article>
         </div>
@@ -2719,8 +2755,9 @@ body.exportModalOpen { overflow: hidden; }
       <a data-shopping-source href="https://www.pattaya-express.com/taxi-pattaya-bangkok-airport.aspx" target="_blank" rel="noreferrer"><span>15</span><strong>芭提雅至 BKK 私家车价格参考</strong><i>↗</i></a>
       <a data-shopping-source href="https://zbordirect.com/en/tools/schedule?arrival_city=HKT&departure_city=BKK" target="_blank" rel="noreferrer"><span>16</span><strong>曼谷至普吉 2026 年 10 月时刻</strong><i>↗</i></a>
       <a data-shopping-source href="https://www.utapao.com/apps/domestic.php" target="_blank" rel="noreferrer"><span>17</span><strong>UTP 至普吉直飞时刻</strong><i>↗</i></a>
-      <a data-shopping-source href="https://www.directflights.com/BKK-PVG" target="_blank" rel="noreferrer"><span>18</span><strong>FM854 曼谷至上海公开时刻</strong><i>↗</i></a>`);
-    document.querySelector('.statusStrip p').textContent = '行程于 2026 年 8 月 24 日更新：默认去程 TG663、回程 FM854；芭提雅至普吉交通已加入含行李与接驳的价格比较。';
+      <a data-shopping-source href="https://www.directflights.com/BKK-PVG" target="_blank" rel="noreferrer"><span>18</span><strong>FM854 曼谷至上海公开时刻</strong><i>↗</i></a>
+      <a data-shopping-source href="https://www.gotopattaya.com/en/venues/thepprasit-night-market" target="_blank" rel="noreferrer"><span>19</span><strong>Thepprasit 周末夜市时间与介绍</strong><i>↗</i></a>`);
+    document.querySelector('.statusStrip p').textContent = '行程于 2026 年 8 月 24 日更新：默认 TG663 + FM854；芭提雅已加入夜市就近住宿和三种前往普吉的价格比较。';
     document.querySelector('.sourceNote').textContent = '航班、酒店、门票与汇率均会变化；本页更新于 2026.08.24，不替代出票页与景点当天公告。';
     syncPhuketModeControls();
     syncPattayaModeControls();
@@ -2730,6 +2767,7 @@ body.exportModalOpen { overflow: hidden; }
   function applyDetailedSchedule() {
     const startsOct2 = outboundIndex === 2;
     const villaStay = selectedHotels.phuket >= 2;
+    const pattayaMarket = selectedPattayaMarket();
     const dayNo = index => `DAY ${String(index + 1 - (startsOct2 ? 1 : 0)).padStart(2, '0')}`;
     dayCards[1].querySelector('.dayTitle p').textContent = startsOct2
       ? `${dayNo(1)} · 上海 → 曼谷 / 河岸与购物`
@@ -2779,12 +2817,12 @@ body.exportModalOpen { overflow: hidden; }
 
     if (visiting) setDayPlan(3, '10 月 4 日移动到芭提雅住一晚', [
       planItem('07:30–08:15', '早餐、退房', '预约专车，行李直接随车前往芭提雅。'),
-      planItem('08:15–10:45', '曼谷 → 芭提雅', '这就是甘特图中的第一段城际移动；国庆按 2–2.5 小时计。'),
-      planItem('11:00–12:15', 'Terminal 21 午餐 + 补给', '先吃饭、补饮用水与防晒；商场 11:00 开门。', 'shop'),
-      planItem('12:30–15:00', '真理圣殿', '打车约 10–15 分钟｜日场约 ฿500｜建议 2–2.5 小时。'),
-      planItem('15:20–17:30', 'Terminal 21 购物', '泰国品牌、药妆和伴手礼集中完成；不再跨到 Central。', 'shop'),
-      planItem('18:00 后', '入住、晚餐与早睡', '芭提雅只住这一晚；明早按已选交通方案前往 UTP 或 BKK。', 'rest')
-    ], ['住宿：芭提雅第 1 晚（也是唯一一晚）', '移动：10.04 曼谷 → 芭提雅', '当日动线：曼谷酒店 → 芭提雅酒店 → Terminal 21 → 真理圣殿']);
+      planItem('08:15–10:45', '曼谷 → 真理圣殿', '包车直接到城北，行李留在车内；国庆按 2–2.5 小时计。'),
+      planItem('11:00–13:15', '真理圣殿', '日场约 ฿500｜建议 2–2.25 小时｜含安全帽与导览时间。'),
+      planItem('13:30–15:15', 'Terminal 21 午餐 + 购物', '从真理圣殿打车约 10–15 分钟；完成泰国品牌、药妆与日常补给。', 'shop'),
+      planItem('15:30–17:30', `入住 ${selectedHotel('pattaya').name}`, '放行李、冲澡和休息；芭提雅只住这一晚。', 'rest'),
+      planItem('18:00–21:30', pattayaMarket.name, `${pattayaMarket.walk}｜${pattayaMarket.budget}｜${pattayaMarket.note}`, 'shop')
+    ], [`住宿：${selectedHotel('pattaya').name} · 芭提雅唯一一晚`, '移动：10.04 曼谷 → 芭提雅', `当日动线：曼谷 → 真理圣殿 → Terminal 21 → 酒店 → ${pattayaMarket.name}`]);
     else setDayPlan(3, '不去芭提雅，曼谷连续住第 3 晚', [
       planItem('08:30–09:20', '慢早餐，不退房', '连续住同一家酒店，把城际移动时间省下来。', 'rest'),
       planItem('10:00–13:00', 'Chatuchak Weekend Market', '10 月 4 日是周日；先逛家居、手作和服饰区。', 'shop'),
@@ -3291,6 +3329,11 @@ body.exportModalOpen { overflow: hidden; }
         const index = Number(savedHotels[city]);
         if (Number.isInteger(index) && hotelChoices[city][index]) selectedHotels[city] = index;
       });
+    }
+    if (localStorage.getItem('thailandHotelChoiceVersion') !== 'pattaya-night-market-v1') {
+      selectedHotels.pattaya = 2;
+      localStorage.setItem('thailandSelectedHotels', JSON.stringify(selectedHotels));
+      localStorage.setItem('thailandHotelChoiceVersion', 'pattaya-night-market-v1');
     }
   } catch {}
   try {
