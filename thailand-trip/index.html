@@ -850,22 +850,22 @@ h2 {
   font-weight: 700;
 }
 .city1 {
-  grid-column: 2 / span 2;
+  grid-column: 2 / span 3;
   grid-row: 1;
   background: var(--sage);
 }
 .city2 {
-  grid-column: 4 / span 1;
+  grid-column: 5 / span 1;
   grid-row: 1;
   background: var(--sand);
 }
 .city3 {
-  grid-column: 5 / span 2;
+  grid-column: 6 / span 2;
   grid-row: 1;
   background: var(--sea);
 }
 .city4 {
-  grid-column: 7 / span 2;
+  grid-column: 8 / span 1;
   grid-row: 1;
   background: var(--peach);
 }
@@ -884,13 +884,13 @@ h2 {
   grid-column: 2;
 }
 .d3 {
-  grid-column: 4;
-}
-.d5 {
   grid-column: 5;
 }
+.d5 {
+  grid-column: 6;
+}
 .d7 {
-  grid-column: 7;
+  grid-column: 8;
 }
 .d8 {
   grid-column: 9;
@@ -899,7 +899,7 @@ h2 {
   background: var(--sea);
 }
 .s4 {
-  grid-column: 6;
+  grid-column: 7;
 }
 .s6 {
   display: none;
@@ -1588,19 +1588,19 @@ body.depart-oct2 .ganttDates b:nth-child(2),
 body.depart-oct2 .d1 {
   display: none;
 }
-body.depart-oct2 .city1 { grid-column: 2 / span 1; }
-body.depart-oct2 .city2 { grid-column: 3 / span 1; }
-body.depart-oct2 .city3 { grid-column: 4 / span 2; }
-body.depart-oct2 .city4 { grid-column: 6 / span 2; }
-body.depart-oct2 .d3 { grid-column: 3; }
-body.depart-oct2 .d5 { grid-column: 4; }
-body.depart-oct2 .d7 { grid-column: 6; }
+body.depart-oct2 .city1 { grid-column: 2 / span 2; }
+body.depart-oct2 .city2 { grid-column: 4 / span 1; }
+body.depart-oct2 .city3 { grid-column: 5 / span 2; }
+body.depart-oct2 .city4 { grid-column: 7 / span 1; }
+body.depart-oct2 .d3 { grid-column: 4; }
+body.depart-oct2 .d5 { grid-column: 5; }
+body.depart-oct2 .d7 { grid-column: 7; }
 body.depart-oct2 .d8 { grid-column: 8; }
-body.depart-oct2 .s4 { grid-column: 5; }
-body.skip-pattaya .city1 { grid-column: 2 / span 3; }
+body.depart-oct2 .s4 { grid-column: 6; }
+body.skip-pattaya .city1 { grid-column: 2 / span 4; }
 body.skip-pattaya .city2,
 body.skip-pattaya .d3 { display: none; }
-body.depart-oct2.skip-pattaya .city1 { grid-column: 2 / span 2; }
+body.depart-oct2.skip-pattaya .city1 { grid-column: 2 / span 3; }
 .dayPreview {
   position: relative;
   height: 235px;
@@ -2472,7 +2472,7 @@ body.exportModalOpen { overflow: hidden; }
     const firstResortBar = document.querySelector('.gantt .s4');
     if (firstResortBar) firstResortBar.textContent = '酒店度假';
     const copy = document.querySelector('.phuketModeCopy small');
-    if (copy) copy.textContent = '10.04 入住、10.06 返回曼谷；不订离岛团，只留酒店、海滩、SPA 与日落';
+    if (copy) copy.textContent = '10.05 入住、10.07 返回曼谷；固定 2 晚，不订离岛团，只留酒店、海滩、SPA 与日落';
   }
 
   function syncTodoRoute() {
@@ -2481,8 +2481,8 @@ body.exportModalOpen { overflow: hidden; }
     const visiting = pattayaMode === 'visit';
     labels[1].querySelector('strong').textContent = visiting ? '预订 UTP → HKT、HKT → BKK' : '预订 BKK → HKT、HKT → BKK';
     labels[1].querySelector('small').textContent = visiting
-      ? '先锁 10.04 PG281；再订 10.06 HKT → BKK'
-      : '10.04 从 BKK 直飞普吉；10.06 返回 BKK';
+      ? '先锁 10.05 PG281；再订 10.07 HKT → BKK'
+      : '10.05 从 BKK 直飞普吉；10.07 返回 BKK';
     labels[2].querySelector('strong').textContent = visiting ? '预订三城酒店' : '预订曼谷与普吉酒店';
     labels[6].querySelector('small').textContent = visiting
       ? '真理圣殿、东芭乐园；大皇宫现场购票即可'
@@ -2500,60 +2500,78 @@ body.exportModalOpen { overflow: hidden; }
     });
     const copy = document.querySelector('.pattayaModeCopy small');
     if (copy) copy.textContent = visiting
-      ? 'A 线：芭提雅 1 晚；10.04 搭 PG281 直飞普吉，10.06 回曼谷'
-      : 'B 线：曼谷加住 1 晚；10.04 从 BKK 直飞普吉，10.06 回曼谷';
+      ? 'A 线：曼谷 2 晚 → 芭提雅 1 晚 → 普吉 2 晚 → 曼谷 1 晚'
+      : 'B 线：曼谷 3 晚 → 普吉 2 晚 → 曼谷 1 晚';
 
     const route = [...document.querySelectorAll('.routeLine article')];
     if (route.length) {
       route[0].querySelector('p').textContent = visiting
-        ? (startsOct2 ? '10.02–03 · 1 晚' : '10.01–03 · 2 晚')
-        : (startsOct2 ? '10.02–04 · 2 晚' : '10.01–04 · 3 晚');
-      route[1].querySelector('p').textContent = visiting ? '10.03–04 · 1 晚' : '10.03 · 不换酒店';
+        ? (startsOct2 ? '10.02–04 · 2 晚' : '10.01–04 · 3 晚')
+        : (startsOct2 ? '10.02–05 · 3 晚' : '10.01–05 · 4 晚');
+      route[1].querySelector('p').textContent = visiting ? '10.04–05 · 1 晚' : `10.04 · 曼谷第 ${startsOct2 ? 3 : 4} 晚`;
       route[1].querySelector('h3').textContent = visiting ? '芭提雅 Pattaya' : '曼谷深游 Bangkok';
       route[1].querySelector('small').textContent = visiting ? '真理圣殿 · Terminal 21' : 'Chatuchak · Or Tor Kor · Ari';
-      route[2].querySelector('p').textContent = '10.04–06 · 2 晚';
+      route[2].querySelector('p').textContent = '10.05–07 · 2 晚';
       route[2].querySelector('small').textContent = '卡塔诺伊 · 不出海 · 纯度假';
-      route[3].querySelector('p').textContent = '10.06–08 · 2 晚';
-      route[3].querySelector('small').textContent = '完整逛街日 · FM854 返沪';
+      route[3].querySelector('p').textContent = '10.07–08 · 1 晚';
+      route[3].querySelector('small').textContent = '返程缓冲 · FM854 返沪';
     }
     const firstCityBar = document.querySelector('.city1');
     const pattayaBar = document.querySelector('.city2');
     const phuketBar = document.querySelector('.city3');
-    if (firstCityBar) firstCityBar.textContent = visiting ? (startsOct2 ? '1 晚' : '2 晚') : (startsOct2 ? '2 晚' : '3 晚');
+    if (firstCityBar) firstCityBar.textContent = visiting ? (startsOct2 ? '2 晚' : '3 晚') : (startsOct2 ? '3 晚' : '4 晚');
     if (pattayaBar) pattayaBar.textContent = '1 晚';
     if (phuketBar) phuketBar.textContent = '2 晚';
     const finalBangkokBar = document.querySelector('.city4');
-    if (finalBangkokBar) finalBangkokBar.textContent = '2 晚';
+    if (finalBangkokBar) finalBangkokBar.textContent = '1 晚';
 
     const routeLead = document.querySelector('.routeSection .sectionLead');
     if (routeLead) routeLead.textContent = visiting
-      ? 'A 线保留芭提雅 1 晚；普吉缩短为 2 晚纯度假，10 月 6 日提前回曼谷，把 10 月 7 日完整留给逛街。'
-      : 'B 线不去芭提雅；曼谷前段多住 1 晚，普吉只住 2 晚，10 月 6 日回来后再获得一个完整曼谷日。';
+      ? 'A 线严格按住宿夜数安排：曼谷 2 晚、芭提雅 1 晚、普吉 2 晚、曼谷返程 1 晚；10 月 4 日从曼谷移动到芭提雅。'
+      : 'B 线不去芭提雅：曼谷前段连续住 3 晚、普吉 2 晚、曼谷返程 1 晚；10 月 5 日再飞普吉。';
     const routeNotes = [...document.querySelectorAll('.routeNote span')];
     if (routeNotes.length === 3) {
-      routeNotes[0].textContent = visiting ? '曼谷 → 芭提雅公路约 2–2.5h' : '10.03 曼谷加住 1 晚';
+      routeNotes[0].textContent = visiting ? '10.04 曼谷 → 芭提雅 · 约 2–2.5h' : '10.04 曼谷加住第 3 晚';
       routeNotes[1].textContent = visiting ? 'UTP → HKT · PG281 13:00–14:40' : 'BKK → HKT 直飞约 1h30m';
-      routeNotes[2].textContent = '10.06 回曼谷 · 10.07 完整逛街日';
+      routeNotes[2].textContent = '10.07 普吉 → 曼谷 · 返程住 1 晚';
     }
     const routeRules = [...document.querySelectorAll('.routeRule strong')];
+    if (routeRules[0]) routeRules[0].textContent = visiting
+      ? `曼谷前段：${startsOct2 ? 2 : 3} 晚`
+      : `曼谷前段：${startsOct2 ? 3 : 4} 晚`;
     if (routeRules[1]) routeRules[1].textContent = visiting
       ? '芭提雅：一晚只留真理圣殿 + Terminal 21'
       : '曼谷：Chatuchak → Or Tor Kor → Ari';
     if (routeRules[2]) routeRules[2].textContent = '普吉：2 晚纯度假，不出海、不排老城';
+    const modeButtons = [...document.querySelectorAll('.pattayaModeToggle button')];
+    if (modeButtons[1]) modeButtons[1].textContent = `不去 · 曼谷第 ${startsOct2 ? 3 : 4} 晚`;
+    const movementLabels = {
+      d3: '10.04 曼谷 → 芭提雅',
+      d5: visiting ? '10.05 芭提雅 → 普吉' : '10.05 曼谷 → 普吉',
+      d7: '10.07 普吉 → 曼谷',
+      d8: '10.08 曼谷 → 上海'
+    };
+    Object.entries(movementLabels).forEach(([className, label]) => {
+      const dot = document.querySelector(`.${className}`);
+      if (dot) {
+        dot.title = label;
+        dot.setAttribute('aria-label', label);
+      }
+    });
     const routeShopping = document.querySelector('.routeShopping');
     if (routeShopping) {
-      routeShopping.querySelector('span').textContent = visiting ? '10.03 · 芭提雅' : '10.03 · 曼谷';
+      routeShopping.querySelector('span').textContent = visiting ? '10.04 · 芭提雅' : '10.04 · 曼谷';
       routeShopping.querySelector('strong').textContent = visiting ? 'Terminal 21 Pattaya' : 'Chatuchak + Or Tor Kor';
       routeShopping.querySelector('p').textContent = visiting
-        ? '真理圣殿同在城北，午餐、补给和泰国本土品牌集中完成；营业至 22:00。'
-        : '周六上午逛周末市场，中午去 Or Tor Kor 吃饭，下午到 Ari 咖啡和小店慢慢走。';
+        ? '曼谷转场后在城北完成午餐、补给和泰国本土品牌购物，再去真理圣殿。'
+        : '周日上午逛周末市场，中午去 Or Tor Kor 吃饭，下午到 Ari 咖啡和小店慢慢走。';
       routeShopping.querySelector('a').href = visiting
         ? 'https://www.google.com/maps/search/?api=1&query=Terminal+21+Pattaya'
         : 'https://www.google.com/maps/search/?api=1&query=Chatuchak+Weekend+Market';
     }
     document.querySelector('.heroIntro').textContent = visiting
-      ? '曼谷看寺庙和河岸，芭提雅留一晚看木雕圣殿，普吉住两晚纯度假，再回曼谷认真逛一天。'
-      : '曼谷慢慢看寺庙、周末市场和街区，普吉住两晚纯度假，再回曼谷认真逛一天。';
+      ? '曼谷先住两晚，10 月 4 日转去芭提雅住一晚，再到普吉住两晚纯度假，最后回曼谷住一晚。'
+      : '曼谷前段连续住三晚，10 月 5 日再飞普吉住两晚纯度假，最后回曼谷住一晚。';
     document.querySelector('.tripFacts div:nth-child(2) strong').textContent = visiting ? '曼谷 · 芭提雅 · 普吉' : '曼谷 · 普吉';
     document.querySelector('footer > p').textContent = visiting ? '上海 → 曼谷 → 芭提雅 → 普吉 → 曼谷' : '上海 → 曼谷 → 普吉 → 曼谷';
     const weather = document.querySelector('.weatherPlan p');
@@ -2567,14 +2585,14 @@ body.exportModalOpen { overflow: hidden; }
     if (document.querySelector('.routeRefine')) return;
     document.querySelector('.gantt').insertAdjacentHTML('beforebegin', `
       <section class="routeRefine" aria-label="路线优化与购物安排">
-        <div class="routeRefineTop"><div><span>YOUR CHOICES</span><h3>先选路线，再看时间轴</h3><p>开关会同步改变甘特图、每日住宿、交通、酒店夜数、预算与 PDF。</p></div><div class="routeRules"><div class="routeRule"><span>01</span><strong>曼谷：寺庙→河岸→ ICONSIAM</strong></div><div class="routeRule"><span>02</span><strong>芭提雅：一晚看真理圣殿</strong></div><div class="routeRule"><span>03</span><strong>普吉：2 晚纯度假，不出海</strong></div></div></div>
-        <div class="pattayaModeBox"><div class="pattayaModeCopy"><strong>10.03 要不要去芭提雅？</strong><small></small></div><div class="pattayaModeToggle" role="group" aria-label="选择是否前往芭提雅"><button type="button" data-mode="visit">去芭提雅 · 1 晚</button><button type="button" data-mode="skip">不去 · 曼谷加住</button></div></div>
+        <div class="routeRefineTop"><div><span>YOUR CHOICES</span><h3>先选路线，再看时间轴</h3><p>夜数已锁定；开关只切换是否去芭提雅，并同步甘特图、每日住宿、交通、预算与 PDF。</p></div><div class="routeRules"><div class="routeRule"><span>01</span><strong>曼谷前段：去芭提雅 2 晚 / 不去 3 晚</strong></div><div class="routeRule"><span>02</span><strong>芭提雅：可选 1 晚，10.04 移动</strong></div><div class="routeRule"><span>03</span><strong>普吉 2 晚 + 曼谷返程 1 晚</strong></div></div></div>
+        <div class="pattayaModeBox"><div class="pattayaModeCopy"><strong>10.04 要不要去芭提雅？</strong><small></small></div><div class="pattayaModeToggle" role="group" aria-label="选择是否前往芭提雅"><button type="button" data-mode="visit">去芭提雅 · 1 晚</button><button type="button" data-mode="skip">不去 · 曼谷第 3 晚</button></div></div>
         <div class="phuketModeBox"><div class="phuketModeCopy"><strong>普吉方案已确定</strong><small></small></div><span class="confirmedChoice">✓ 2 晚纯度假 · 不出海</span></div>
         <div class="shoppingStops">
           <article class="shoppingStop"><span>10.02 · 曼谷</span><strong>ICONSIAM + SookSiam</strong><p>17:00 后到，逛泰国品牌、伴手礼和室内水上市场；营业至 22:00。</p><a href="https://www.google.com/maps/search/?api=1&query=ICONSIAM" target="_blank" rel="noreferrer">地图 ↗</a></article>
-          <article class="shoppingStop routeShopping"><span>10.03 · 芭提雅</span><strong>Terminal 21 Pattaya</strong><p>真理圣殿同在城北，适合午餐、补给和泰国本土品牌；11:00–22:00。</p><a href="https://www.google.com/maps/search/?api=1&query=Terminal+21+Pattaya" target="_blank" rel="noreferrer">地图 ↗</a></article>
-          <article class="shoppingStop"><span>10.05 · 卡塔</span><strong>Kata Night Market</strong><p>仅住 OZO / Chanalai 时顺路去；住私泳别墅就留在酒店看日落、吃晚餐。</p><a href="https://www.google.com/maps/search/?api=1&query=Kata+Night+Market" target="_blank" rel="noreferrer">地图 ↗</a></article>
-          <article class="shoppingStop"><span>10.07 · 曼谷完整日</span><strong>Jim Thompson + Siam / MBK</strong><p>普吉提前一天返回后获得完整逛街日；博物馆、BACC 与商场都在同一条 BTS 线上。</p><a href="https://www.google.com/maps/search/?api=1&query=MBK+Center+Bangkok" target="_blank" rel="noreferrer">地图 ↗</a></article>
+          <article class="shoppingStop routeShopping"><span>10.04 · 芭提雅</span><strong>Terminal 21 Pattaya</strong><p>曼谷转场后在城北完成午餐、补给和泰国本土品牌购物，再去真理圣殿。</p><a href="https://www.google.com/maps/search/?api=1&query=Terminal+21+Pattaya" target="_blank" rel="noreferrer">地图 ↗</a></article>
+          <article class="shoppingStop"><span>10.03 · 曼谷</span><strong>Jim Thompson + Siam / MBK</strong><p>上午走王宫寺庙线，下午把博物馆、BACC 与商场串在同一条 BTS 线上。</p><a href="https://www.google.com/maps/search/?api=1&query=MBK+Center+Bangkok" target="_blank" rel="noreferrer">地图 ↗</a></article>
+          <article class="shoppingStop"><span>10.06 · 卡塔</span><strong>Kata Night Market</strong><p>仅住 OZO / Chanalai 时顺路去；住私泳别墅就留在酒店看日落、吃晚餐。</p><a href="https://www.google.com/maps/search/?api=1&query=Kata+Night+Market" target="_blank" rel="noreferrer">地图 ↗</a></article>
         </div>
       </section>`);
     document.querySelectorAll('.pattayaModeToggle button').forEach(button => button.addEventListener('click', () => {
@@ -2585,7 +2603,7 @@ body.exportModalOpen { overflow: hidden; }
       applyDetailedSchedule();
       updateBudget();
     }));
-    document.querySelector('.scheduleSection .sectionLead').textContent = '先在下方选择是否去芭提雅，再看同步更新的时间轴。普吉已确定为 2 晚纯度假，10 月 7 日留给曼谷逛街。';
+    document.querySelector('.scheduleSection .sectionLead').textContent = '先选择是否去芭提雅，再看同步时间轴。默认夜数固定为曼谷 2 晚、芭提雅 1 晚、普吉 2 晚、曼谷 1 晚；不去芭提雅时前段曼谷改为 3 晚。';
     document.querySelectorAll('.ganttRow > strong')[4].textContent = '度假';
     document.querySelector('.budgetExcludes').textContent = '未计：酒吧消费、大额购物及上海机场交通；曼谷逛街建议另留 ¥800–1,500 / 人。';
     document.querySelector('.readySection .sectionLead').textContent = '普吉不安排出海，雨天直接切换到 SPA 与下午茶；返程 FM854 较早，最后一晚要提前整理行李。';
@@ -2614,11 +2632,11 @@ body.exportModalOpen { overflow: hidden; }
       ? `${dayNo(1)} · 上海 → 曼谷 / 河岸与购物`
       : `${dayNo(1)} · 曼谷河岸与购物`;
     const visiting = pattayaMode === 'visit';
-    dayCards[2].querySelector('.dayTitle p').textContent = `${dayNo(2)} · ${visiting ? '曼谷 → 芭提雅' : '曼谷深游与逛街'}`;
-    dayCards[3].querySelector('.dayTitle p').textContent = `${dayNo(3)} · ${visiting ? '芭提雅 → 普吉' : '曼谷 → 普吉'}`;
-    dayCards[4].querySelector('.dayTitle p').textContent = `${dayNo(4)} · 卡塔度假日`;
-    dayCards[5].querySelector('.dayTitle p').textContent = `${dayNo(5)} · 普吉 → 曼谷`;
-    dayCards[6].querySelector('.dayTitle p').textContent = `${dayNo(6)} · 曼谷完整逛街日`;
+    dayCards[2].querySelector('.dayTitle p').textContent = `${dayNo(2)} · 曼谷完整日`;
+    dayCards[3].querySelector('.dayTitle p').textContent = `${dayNo(3)} · ${visiting ? '曼谷 → 芭提雅' : '曼谷第 3 晚'}`;
+    dayCards[4].querySelector('.dayTitle p').textContent = `${dayNo(4)} · ${visiting ? '芭提雅 → 普吉' : '曼谷 → 普吉'}`;
+    dayCards[5].querySelector('.dayTitle p').textContent = `${dayNo(5)} · 卡塔完整度假日`;
+    dayCards[6].querySelector('.dayTitle p').textContent = `${dayNo(6)} · 普吉 → 曼谷`;
     if (!startsOct2) {
       setDayPlan(1, '王宫寺庙线，傍晚再逛', [
         planItem('07:30–08:20', '早餐 + 前往大皇宫', '尽量 08:30 前抵达；穿遮肩过膝衣物，轻装出门。'),
@@ -2638,39 +2656,54 @@ body.exportModalOpen { overflow: hidden; }
       ], ['当日动线：BKK → 酒店 → 郑王庙/对岸 → ICONSIAM', '关键：15:00 仍未到酒店就直接取消寺庙', '强度：中等，晚上 21:00 前回酒店']);
     }
 
-    if (visiting) {
-      setDayPlan(2, '一晚只看最值得的芭提雅', [
-        planItem('07:30–08:15', '退房，带早餐出发', '预约专车，先到芭提雅酒店寄存行李。'),
-        planItem('08:15–10:45', '曼谷 → 芭提雅', '国庆假期按 2–2.5 小时计；中途不再加停留点。'),
-        planItem('11:15–12:20', 'Terminal 21 午餐', '先吃饭、补饮用水与防晒；商场 11:00 开门。', 'shop'),
-        planItem('12:35–15:05', '真理圣殿', '打车约 10–15 分钟｜日场约 ฿500｜建议 2–2.5 小时。'),
-        planItem('15:25–17:30', 'Terminal 21 购物', '泰国品牌、药妆和伴手礼集中在这一段；不再去 Central。', 'shop'),
-        planItem('18:00 后', '入住、晚餐与早睡', '明早 07:00 退房；今晚收好行李，不追加夜生活。', 'rest')
-      ], ['当日动线：酒店寄存 → Terminal 21 → 真理圣殿 → Terminal 21 → 酒店', '交通：城际专车 + 市内 Grab', '取舍：取消芭提雅离岛日，把这一晚换给普吉']);
-    } else {
-      setDayPlan(2, '周六市场与 Ari 街区', [
-        planItem('08:30–09:20', '慢早餐，不退房', '连续住同一家酒店；把换城时间省下来。', 'rest'),
-        planItem('10:00–13:00', 'Chatuchak Weekend Market', '10 月 3 日是周六；先逛家居、手作和服饰区，避免正午后暴晒。', 'shop'),
-        planItem('13:10–14:10', 'Or Tor Kor Market 午餐', '从 Chatuchak 步行 / MRT 一站；水果、熟食与伴手礼集中。', 'shop'),
-        planItem('14:40–17:30', 'Ari 咖啡与小店', '挑一两家店慢慢坐，不做网红店清单式打卡。', 'rest'),
-        planItem('18:00–19:30', '酒店泳池与休息', '回酒店整理次日国内航班行李。', 'rest'),
-        planItem('19:30 后', '酒店附近晚餐', '不再跨城；保证 22:00 前结束。', 'rest')
-      ], ['当日动线：Chatuchak → Or Tor Kor → Ari → 酒店', '优点：不换酒店、不坐 2.5 小时公路', 'Siam 商圈统一留到 10.07']);
-    }
+    if (startsOct2) setDayPlan(2, '王宫寺庙线，下午集中逛街', [
+      planItem('08:00–08:30', '酒店 → 大皇宫', '穿遮肩过膝衣物，轻装出门；尽量开门前抵达。'),
+      planItem('08:30–10:30', '大皇宫 & 玉佛寺', '门票 ฿500｜约 2 小时｜上午先走主要建筑。'),
+      planItem('10:45–12:00', '卧佛寺 Wat Pho', '步行约 12 分钟｜门票 ฿300｜约 1–1.5 小时。'),
+      planItem('12:15–13:30', '河边午餐 → BTS', '午后转到空调路线，避免继续在老城暴晒。', 'rest'),
+      planItem('14:15–15:30', 'Jim Thompson House', '约 75 分钟｜从 National Stadium 站步行可达。'),
+      planItem('15:40–16:30', 'BACC', '常设空间免费｜约 45–60 分钟。'),
+      planItem('16:40–20:30', 'Siam / MBK 集中购物', '泰国设计品牌、运动鞋、药妆和伴手礼一次完成。', 'shop')
+    ], ['住宿：曼谷前段第 2 晚', '当日动线：大皇宫 → 卧佛寺 → Jim Thompson → BACC → Siam/MBK', '第二天不换酒店，移动只发生在 10.04']);
+    else setDayPlan(2, 'Talat Noi 到 Siam，轻松逛一天', [
+      planItem('08:30–09:20', '慢早餐', '前一天已走王宫寺庙线，今天不重复老城景点。', 'rest'),
+      planItem('10:00–12:00', 'Talat Noi + Song Wat', '街区免费｜咖啡、老建筑和小店步行串联。'),
+      planItem('12:15–13:30', '唐人街午餐', '避开晚间人流，挑一家店坐下来慢慢吃。'),
+      planItem('14:15–15:30', 'Jim Thompson House', '约 75 分钟｜National Stadium 站步行。'),
+      planItem('15:40–16:30', 'BACC', '常设空间免费｜约 45–60 分钟。'),
+      planItem('16:40–20:30', 'Siam / MBK 集中购物', '泰国设计品牌、运动鞋、药妆和伴手礼一次完成。', 'shop')
+    ], ['住宿：曼谷前段第 3 晚', '当日动线：Talat Noi → Song Wat → Jim Thompson → BACC → Siam/MBK', '10.04 才决定是否移动到芭提雅']);
+
+    if (visiting) setDayPlan(3, '10 月 4 日移动到芭提雅住一晚', [
+      planItem('07:30–08:15', '早餐、退房', '预约专车，行李直接随车前往芭提雅。'),
+      planItem('08:15–10:45', '曼谷 → 芭提雅', '这就是甘特图中的第一段城际移动；国庆按 2–2.5 小时计。'),
+      planItem('11:00–12:15', 'Terminal 21 午餐 + 补给', '先吃饭、补饮用水与防晒；商场 11:00 开门。', 'shop'),
+      planItem('12:30–15:00', '真理圣殿', '打车约 10–15 分钟｜日场约 ฿500｜建议 2–2.5 小时。'),
+      planItem('15:20–17:30', 'Terminal 21 购物', '泰国品牌、药妆和伴手礼集中完成；不再跨到 Central。', 'shop'),
+      planItem('18:00 后', '入住、晚餐与早睡', '芭提雅只住这一晚；明早退房后去东芭和 UTP。', 'rest')
+    ], ['住宿：芭提雅第 1 晚（也是唯一一晚）', '移动：10.04 曼谷 → 芭提雅', '当日动线：曼谷酒店 → 芭提雅酒店 → Terminal 21 → 真理圣殿']);
+    else setDayPlan(3, '不去芭提雅，曼谷连续住第 3 晚', [
+      planItem('08:30–09:20', '慢早餐，不退房', '连续住同一家酒店，把城际移动时间省下来。', 'rest'),
+      planItem('10:00–13:00', 'Chatuchak Weekend Market', '10 月 4 日是周日；先逛家居、手作和服饰区。', 'shop'),
+      planItem('13:10–14:10', 'Or Tor Kor Market 午餐', '从 Chatuchak 步行 / MRT 一站；水果、熟食与伴手礼集中。', 'shop'),
+      planItem('14:40–17:30', 'Ari 咖啡与小店', '挑一两家店慢慢坐，不做清单式打卡。', 'rest'),
+      planItem('18:00–19:30', '酒店泳池与休息', '回酒店整理次日国内航班行李。', 'rest'),
+      planItem('19:30 后', '酒店附近晚餐', '不再跨区；保证 22:00 前结束。', 'rest')
+    ], ['住宿：曼谷前段第 3 晚', '不发生曼谷 → 芭提雅移动', '10.05 从 BKK 直接飞普吉']);
 
     const arrivalClose = villaStay
       ? planItem('18:00 后', '别墅入住、日落与酒店晚餐', '住 Impiana / The Shore 就留在酒店，把房价换成真正的度假时间。', 'rest')
       : planItem('18:00 后', '卡塔入住 + 海边晚餐', '只散步吃饭，Kata Night Market 留到明晚。', 'rest');
-    if (visiting) setDayPlan(3, '东芭之后，从 UTP 直飞普吉', [
+    if (visiting) setDayPlan(4, '东芭之后，从 UTP 直飞普吉', [
       planItem('07:00–07:30', '退房，专车到东芭乐园', '预约“酒店→东芭→UTP”一台车；贵重物品随身携带。'),
       planItem('08:00–10:15', '东芭乐园 Nong Nooch', '官方 08:00 开门｜约 2 小时｜只走植物园主线。'),
       planItem('10:15–11:00', '东芭 → U-Tapao', '车程约 35–45 分钟；到机场后直接值机。'),
       planItem('11:00–12:20', '值机 + 机场午餐', '为国内航班留约 2 小时；小机场餐饮选择有限。'),
-      planItem('13:00–14:40', '曼谷航空 PG281 · UTP → HKT', '乌塔堡机场当前公布为每日直飞；购买前再次核对 10.04。'),
+      planItem('13:00–14:40', '曼谷航空 PG281 · UTP → HKT', '乌塔堡机场当前公布为每日直飞；购买前再次核对 10.05。'),
       planItem('15:15–17:00', 'HKT → 卡塔 / Kata Noi', '机场接送提前预订；雨天和高峰预留至 90 分钟。'),
       arrivalClose
     ], ['当日动线：酒店 → 东芭 → UTP → HKT → 卡塔', '关键航班：PG281 13:00–14:40', '普吉第 1 晚：不安排老城或远距离商场']);
-    else setDayPlan(3, '从曼谷直接飞到卡塔', [
+    else setDayPlan(4, '从曼谷直接飞到卡塔', [
       planItem('08:30–09:30', '慢早餐', '最后检查护照与国内航班；大件行李收好。', 'rest'),
       planItem('09:30–10:15', '退房', '不再安排景点；如酒店可延迟退房也不必使用。'),
       planItem('10:15–11:30', '酒店 → BKK', '优先从素万那普出发，避免去 DMK 的跨城交通。'),
@@ -2683,7 +2716,7 @@ body.exportModalOpen { overflow: hidden; }
     const firstResortEvening = villaStay
       ? planItem('19:00 后', '酒店日落晚餐', '住 Impiana / The Shore 不再下山，把第一天完整留给别墅。', 'rest')
       : planItem('19:00–20:30', 'Kata Night Market', '吃小食、买小件伴手礼；控制在 90 分钟内。', 'shop');
-    setDayPlan(4, '第一天先把节奏彻底慢下来', [
+    setDayPlan(5, '普吉唯一完整日，把节奏彻底慢下来', [
       planItem('08:30–10:00', '睡到自然醒 + 慢早餐', '不设闹钟；酒店早餐高峰可错峰至 09:00 后。', 'rest'),
       planItem('10:00–12:30', '酒店泳池 / Kata Noi 海滩', '根据浪高二选一；红旗时不下海。', 'rest'),
       planItem('12:30–14:30', '午餐 + 午休', '正午不转场，把最晒的时间留给空调。', 'rest'),
@@ -2692,51 +2725,42 @@ body.exportModalOpen { overflow: hidden; }
       firstResortEvening
     ], ['今日原则：不跨区、不赶船、不追打卡数', `酒店适配：${villaStay ? '私泳、SPA 和日落设施优先' : '可步行到海滩或卡塔夜市'}`, '这是普吉唯一完整度假日']);
 
-    setDayPlan(5, '最后半天留给海，傍晚回曼谷', [
+    setDayPlan(6, '最后半天留给海，傍晚回曼谷住一晚', [
       planItem('08:00–09:30', '慢早餐', '前一晚收好大件行李，早上只保留泳衣和换洗衣物。', 'rest'),
       planItem('09:30–11:00', '最后一次海滩 / 泳池', '不去普吉老城，也不塞临时景点。', 'rest'),
       planItem('11:00–11:30', '沐浴、退房', '确认行李、护照与 HKT 航站楼；酒店提前叫车。'),
       planItem('11:30–13:00', '卡塔 → HKT', '常见 60–75 分钟，雨天和高峰留 90 分钟。'),
       planItem('目标 15:00–16:30', 'HKT → BKK', '优先选落地素万那普 BKK 的直飞；购买前核对行李额。'),
-      planItem('18:30 后', '曼谷入住 + 酒店附近晚餐', '不再去夜市；把体力留给明天完整逛街日。', 'rest')
-    ], ['当日动线：卡塔 → HKT → BKK → 曼谷酒店', '航班目标：18:00 前抵达 BKK', '住宿：曼谷返程段第 1 晚']);
+      planItem('18:30 后', '曼谷入住 + 酒店附近晚餐', '只住返程这一晚；今晚完成行李与退税单整理。', 'rest')
+    ], ['当日动线：卡塔 → HKT → BKK → 曼谷酒店', '航班目标：18:00 前抵达 BKK', '住宿：曼谷返程段第 1 晚（也是唯一一晚）']);
 
-    setDayPlan(6, 'Jim Thompson 到 Siam，一整天慢慢逛', [
-      planItem('08:30–09:20', '早餐 + 轻装出门', '大件行李留酒店；今天全程以 BTS 与步行为主。', 'rest'),
-      planItem('10:00–11:15', 'Jim Thompson House', '门票以官网为准｜约 75 分钟｜从 National Stadium 步行。'),
-      planItem('11:25–12:20', 'BACC 曼谷艺术文化中心', '常设空间免费｜约 45–60 分钟｜与 Siam 商圈同线。'),
-      planItem('12:30–14:00', 'Siam 午餐 + 泰国设计品牌', '先吃饭，再逛 Siam Discovery / Center；不重复跨商场。', 'shop'),
-      planItem('14:00–17:00', 'MBK / CentralWorld 二选一', '运动鞋、药妆与伴手礼集中购买；三小时设为上限。', 'shop'),
-      planItem('17:30–19:00', 'Benjakitti Forest Park', '免费｜傍晚散步；下雨则留在商场喝咖啡。', 'rest'),
-      planItem('19:15 后', '晚餐 + 回酒店打包', 'FM854 次日 11:50 起飞，今晚完成行李与退税单整理。', 'rest')
-    ], ['当日动线：Jim Thompson → BACC → Siam/MBK → Benjakitti', '购物：完整 3–4 小时，不挤到返程日上午', '返程准备：今晚完成打包']);
-
-    dayCards[2].querySelector('.dayDate small').textContent = visiting ? '芭提雅' : '曼谷';
-    dayCards[3].querySelector('.dayDate small').textContent = '普吉岛';
-    dayCards[5].querySelector('.dayDate small').textContent = '曼谷';
+    dayCards[2].querySelector('.dayDate small').textContent = '曼谷';
+    dayCards[3].querySelector('.dayDate small').textContent = visiting ? '芭提雅' : '曼谷';
+    dayCards[4].querySelector('.dayDate small').textContent = '普吉岛';
+    dayCards[5].querySelector('.dayDate small').textContent = '普吉岛';
     dayCards[6].querySelector('.dayDate small').textContent = '曼谷';
     const dayThreePreview = dayCards[2].querySelector('.dayPreview');
-    dayThreePreview.querySelector('img').src = visiting ? dayPreviewData[2][0] : dayPreviewData[7][0];
-    dayThreePreview.querySelector('img').alt = visiting ? dayPreviewData[2][1] : '曼谷街区与逛街日';
-    dayThreePreview.querySelector('figcaption').textContent = `${visiting ? dayPreviewData[2][1] : '曼谷街区与逛街日'} · 图片预览`;
+    dayThreePreview.querySelector('img').src = dayPreviewData[7][0];
+    dayThreePreview.querySelector('img').alt = '曼谷寺庙与 Siam 逛街日';
+    dayThreePreview.querySelector('figcaption').textContent = '曼谷寺庙与 Siam 逛街日 · 图片预览';
     const dayFourPreview = dayCards[3].querySelector('.dayPreview');
-    const transferPreview = visiting ? dayPreviewData[3] : selectedHotel('phuket').photos[0];
+    const transferPreview = visiting ? dayPreviewData[2] : dayPreviewData[7];
     dayFourPreview.querySelector('img').src = transferPreview[0];
-    dayFourPreview.querySelector('img').alt = visiting ? transferPreview[1] : `${selectedHotel('phuket').name} · 抵达普吉`;
-    dayFourPreview.querySelector('figcaption').textContent = `${visiting ? transferPreview[1] : `${selectedHotel('phuket').name} · 抵达普吉`} · 图片预览`;
+    dayFourPreview.querySelector('img').alt = visiting ? transferPreview[1] : '曼谷周末市场与街区';
+    dayFourPreview.querySelector('figcaption').textContent = `${visiting ? transferPreview[1] : '曼谷周末市场与街区'} · 图片预览`;
     const resortPreview = selectedHotel('phuket').photos[3];
     const dayFivePreview = dayCards[4].querySelector('.dayPreview');
     const daySixPreview = dayCards[5].querySelector('.dayPreview');
     const daySevenPreview = dayCards[6].querySelector('.dayPreview');
-    dayFivePreview.querySelector('img').src = resortPreview[0];
-    dayFivePreview.querySelector('img').alt = `${selectedHotel('phuket').name} · 唯一完整度假日`;
-    dayFivePreview.querySelector('figcaption').textContent = `${selectedHotel('phuket').name} · 唯一完整度假日 · 图片预览`;
-    daySixPreview.querySelector('img').src = selectedHotel('phuket').photos[0][0];
-    daySixPreview.querySelector('img').alt = `${selectedHotel('phuket').name} · 最后的海边早晨`;
-    daySixPreview.querySelector('figcaption').textContent = '卡塔的最后半天 · 图片预览';
-    daySevenPreview.querySelector('img').src = dayPreviewData[7][0];
-    daySevenPreview.querySelector('img').alt = '曼谷完整逛街日';
-    daySevenPreview.querySelector('figcaption').textContent = '曼谷完整逛街日 · 图片预览';
+    dayFivePreview.querySelector('img').src = selectedHotel('phuket').photos[0][0];
+    dayFivePreview.querySelector('img').alt = `${selectedHotel('phuket').name} · 抵达普吉`;
+    dayFivePreview.querySelector('figcaption').textContent = `${selectedHotel('phuket').name} · 抵达普吉 · 图片预览`;
+    daySixPreview.querySelector('img').src = resortPreview[0];
+    daySixPreview.querySelector('img').alt = `${selectedHotel('phuket').name} · 完整度假日`;
+    daySixPreview.querySelector('figcaption').textContent = `${selectedHotel('phuket').name} · 完整度假日 · 图片预览`;
+    daySevenPreview.querySelector('img').src = dayPreviewData[0][0];
+    daySevenPreview.querySelector('img').alt = '返回曼谷 · 返程前夜';
+    daySevenPreview.querySelector('figcaption').textContent = '返回曼谷 · 返程前夜 · 图片预览';
     syncPhuketModeControls();
     syncPattayaModeControls();
   }
@@ -2747,23 +2771,23 @@ body.exportModalOpen { overflow: hidden; }
     const phuket = selectedHotel('phuket').name;
     dayCards[0].querySelector('.dayTitle > span').textContent = `住宿：${bangkok} · 第 1 晚`;
     dayCards[1].querySelector('.dayTitle > span').textContent = `住宿：${bangkok} · 第 ${outboundIndex === 2 ? 1 : 2} 晚`;
-    dayCards[2].querySelector('.dayTitle > span').textContent = pattayaMode === 'visit'
-      ? `住宿：${pattaya} · 第 1 晚`
-      : `住宿：${bangkok} · 第 ${outboundIndex === 2 ? 2 : 3} 晚`;
-    dayCards[3].querySelector('.dayTitle > span').textContent = `住宿：${phuket} · 第 1 晚`;
-    dayCards[4].querySelector('.dayTitle > span').textContent = `住宿：${phuket} · 第 2 晚`;
-    dayCards[5].querySelector('.dayTitle > span').textContent = `住宿：${bangkok} · 第 ${cityNights('bangkok') - 1} 晚`;
-    dayCards[6].querySelector('.dayTitle > span').textContent = `住宿：${bangkok} · 第 ${cityNights('bangkok')} 晚`;
+    dayCards[2].querySelector('.dayTitle > span').textContent = `住宿：${bangkok} · 第 ${outboundIndex === 2 ? 2 : 3} 晚`;
+    dayCards[3].querySelector('.dayTitle > span').textContent = pattayaMode === 'visit'
+      ? `住宿：${pattaya} · 第 1 晚（唯一一晚）`
+      : `住宿：${bangkok} · 第 ${outboundIndex === 2 ? 3 : 4} 晚`;
+    dayCards[4].querySelector('.dayTitle > span').textContent = `住宿：${phuket} · 第 1 晚`;
+    dayCards[5].querySelector('.dayTitle > span').textContent = `住宿：${phuket} · 第 2 晚`;
+    dayCards[6].querySelector('.dayTitle > span').textContent = `住宿：${bangkok} · 返程段第 1 晚（唯一一晚）`;
   }
 
   function renderHotels() {
     const bangkokPeriod = pattayaMode === 'visit'
-      ? (outboundIndex === 2 ? '10.02–03 / 10.06–08 · 3 晚' : '10.01–03 / 10.06–08 · 4 晚')
-      : (outboundIndex === 2 ? '10.02–04 / 10.06–08 · 4 晚' : '10.01–04 / 10.06–08 · 5 晚');
+      ? (outboundIndex === 2 ? '10.02–04 · 2 晚 / 10.07–08 · 1 晚' : '10.01–04 · 3 晚 / 10.07–08 · 1 晚')
+      : (outboundIndex === 2 ? '10.02–05 · 3 晚 / 10.07–08 · 1 晚' : '10.01–05 · 4 晚 / 10.07–08 · 1 晚');
     const cityMeta = {
       bangkok: ['01', '曼谷 Bangkok', bangkokPeriod],
-      pattaya: ['02', '芭提雅 Pattaya', '10.03–04 · 1 晚'],
-      phuket: [pattayaMode === 'visit' ? '03' : '02', '普吉 · 卡塔 Kata', '10.04–06 · 2 晚 · 不出海 · 已排除芭东']
+      pattaya: ['02', '芭提雅 Pattaya', '10.04–05 · 1 晚'],
+      phuket: [pattayaMode === 'visit' ? '03' : '02', '普吉 · 卡塔 Kata', '10.05–07 · 2 晚 · 不出海 · 已排除芭东']
     };
     const hotelGrid = document.querySelector('.hotelGrid');
     if (!document.querySelector('.hotelChoiceNote')) {
@@ -2884,17 +2908,20 @@ body.exportModalOpen { overflow: hidden; }
         route: card.querySelector('.routeCode').textContent
       };
     };
+    const firstBangkokNights = cityNights('bangkok') - 1;
     return {
       outbound: flight(0),
       returning: flight(1),
       hotels: [
-        ['曼谷', selectedHotel('bangkok').name, `${cityNights('bangkok')} 晚`],
+        ['曼谷（前段 + 返程）', selectedHotel('bangkok').name, `${firstBangkokNights} 晚 + 1 晚`],
         ...(pattayaMode === 'visit' ? [['芭提雅', selectedHotel('pattaya').name, '1 晚']] : []),
         ['普吉·卡塔', selectedHotel('phuket').name, '2 晚']
       ],
       period: outboundIndex === 2 ? '2026.10.02 — 10.08' : '2026.10.01 — 10.08',
       people: travelers === 2 ? '2 人同行·房费分摊' : '1 人独行',
-      routeStyle: pattayaMode === 'visit' ? '芭提雅 1 晚线' : '不去芭提雅·曼谷加住',
+      routeStyle: pattayaMode === 'visit'
+        ? `曼谷 ${firstBangkokNights} 晚 → 芭提雅 1 晚 → 普吉 2 晚 → 曼谷 1 晚`
+        : `曼谷 ${firstBangkokNights} 晚 → 普吉 2 晚 → 曼谷 1 晚`,
       phuketStyle: '普吉 2 晚纯度假·不出海',
       total: document.querySelector('.budgetTotal strong').textContent,
       range: document.querySelector('.budgetTotal small').textContent
@@ -3007,11 +3034,11 @@ body.exportModalOpen { overflow: hidden; }
     document.body.classList.toggle('depart-oct2', startsOct2);
     dayCards[0].hidden = startsOct2;
     routePeriod.textContent = pattayaMode === 'visit'
-      ? (startsOct2 ? '10.02–03 · 1 晚' : '10.01–03 · 2 晚')
-      : (startsOct2 ? '10.02–04 · 2 晚' : '10.01–04 · 3 晚');
+      ? (startsOct2 ? '10.02–04 · 2 晚' : '10.01–04 · 3 晚')
+      : (startsOct2 ? '10.02–05 · 3 晚' : '10.01–05 · 4 晚');
     cityBar.textContent = pattayaMode === 'visit'
-      ? (startsOct2 ? '1 晚' : '2 晚')
-      : (startsOct2 ? '2 晚' : '3 晚');
+      ? (startsOct2 ? '2 晚' : '3 晚')
+      : (startsOct2 ? '3 晚' : '4 晚');
     document.querySelector('.tripFacts div:first-child strong').textContent = startsOct2
       ? '10 月 2 日 — 8 日'
       : '10 月 1 日 — 8 日';
@@ -3053,7 +3080,7 @@ body.exportModalOpen { overflow: hidden; }
         <div class="dayItem"><time>07:30–11:05</time><strong>泰国航空 TG663</strong><p>抵达 BKK 后办理入境并领取行李。</p></div>
         <div class="dayItem"><time>12:30–15:00</time><strong>机场 → 酒店</strong><p>寄存行李或入住，午餐后稍作休息。</p></div>
         <div class="dayItem"><time>16:00–20:30</time><strong>郑王庙外观 + 湄南河 + ICONSIAM</strong><p>不再安排上午的大皇宫路线；根据入境速度灵活调整。</p></div>`;
-      seventhDayStay.textContent = '住宿：Eastin Grand Hotel Sathorn · 第 2 晚';
+      seventhDayStay.textContent = '住宿：Eastin Grand Hotel Sathorn · 返程段第 1 晚（唯一一晚）';
     }
     syncPattayaModeControls();
     applyDetailedSchedule();
