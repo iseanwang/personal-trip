@@ -1977,6 +1977,38 @@ body.depart-oct2.skip-pattaya .city1 { grid-column: 2 / span 3; }
 .phuketModeToggle button { padding: 9px 13px; border: 0; border-radius: 8px; cursor: pointer; color: var(--muted); background: transparent; font-size: 10px; }
 .phuketModeToggle button.active { color: white; background: var(--sage-deep); }
 .confirmedChoice { flex: 0 0 auto; padding: 10px 14px; border-radius: 10px; color: white; background: var(--sage-deep); font-size: 10px; font-weight: 700; }
+.transferCompare {
+  margin-top: 14px;
+  padding: 17px;
+  border: 1px solid rgba(65,78,68,.13);
+  border-radius: 15px;
+  background: rgba(255,255,255,.5);
+}
+.transferCompareHead { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
+.transferCompareHead strong { font-family: "Songti SC",serif; font-size: 15px; }
+.transferCompareHead span { color: var(--muted); font-size: 9px; line-height: 1.55; text-align: right; }
+.transferOptions { margin-top: 12px; display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; }
+.transferOption {
+  position: relative;
+  min-height: 172px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--paper);
+  text-align: left;
+}
+.transferOption:hover { border-color: rgba(95,123,104,.42); }
+.transferOption.active { border-color: var(--sage-deep); box-shadow: inset 0 0 0 1px var(--sage-deep); background: var(--sage-soft); }
+.transferOption > i { position: absolute; right: 11px; top: 11px; padding: 4px 7px; border-radius: 999px; color: var(--muted); background: white; font-size: 8px; font-style: normal; }
+.transferOption.active > i { color: white; background: var(--sage-deep); }
+.transferOption > span, .transferOption > strong, .transferOption > small { display: block; }
+.transferOption > span { color: var(--peach-deep); font-size: 8px; font-weight: 750; letter-spacing: .1em; }
+.transferOption > strong { margin: 10px 0 7px; padding-right: 48px; font-size: 12px; line-height: 1.45; }
+.transferOption > b { display: block; color: var(--sage-deep); font-size: 12px; }
+.transferOption > small { margin-top: 7px; color: var(--muted); font-size: 9px; line-height: 1.55; }
+.transferRecommendation { margin: 11px 2px 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
 .flightGrid.lockedReturn { max-width: 720px; grid-template-columns: minmax(0, 1fr); }
 .shoppingStops { margin-top: 14px; display: grid; grid-template-columns: repeat(4,1fr); gap: 9px; }
 .shoppingStop { min-height: 132px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,253,248,.88); }
@@ -2118,7 +2150,9 @@ body.exportModalOpen { overflow: hidden; }
   .hotelChoiceNote, .todoOverview { grid-template-columns: 1fr; display: grid; }
   .routeRefineTop { grid-template-columns: 1fr; }
   .routeRefineTop h3 { font-size: 23px; }
-  .routeRules, .shoppingStops { grid-template-columns: 1fr; }
+  .routeRules, .shoppingStops, .transferOptions { grid-template-columns: 1fr; }
+  .transferCompareHead { align-items: flex-start; flex-direction: column; }
+  .transferCompareHead span { text-align: left; }
   .dayItems.detailed { grid-template-columns: 1fr; }
   .phuketModeBox, .pattayaModeBox { align-items: stretch; flex-direction: column; }
   .phuketModeToggle, .pattayaModeToggle, .confirmedChoice { width: 100%; }
@@ -2192,6 +2226,7 @@ body.exportModalOpen { overflow: hidden; }
   let travelers = 2;
   let selectedHotels = { bangkok: 0, pattaya: 0, phuket: 0 };
   let pattayaMode = 'visit';
+  let pattayaTransferMode = 'bkk-taxi';
 
   const yuan = value => new Intl.NumberFormat('zh-CN', {
     style: 'currency', currency: 'CNY', maximumFractionDigits: 0
@@ -2364,7 +2399,7 @@ body.exportModalOpen { overflow: hidden; }
     ['https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1400&q=82','抵达曼谷 · 城市夜色'],
     ['https://images.unsplash.com/photo-1655815917186-76a5e56b58d5?auto=format&fit=crop&w=1400&q=82','郑王庙与湄南河'],
     ['https://images.unsplash.com/photo-1578367507788-a6f03f53aa94?auto=format&fit=crop&w=1400&q=82','芭提雅 · 真理圣殿'],
-    ['https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=1400&q=82','东芭花园与普吉转场'],
+    ['https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=1400&q=82','芭提雅机场转场'],
     ['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=82','卡塔海滩 · 完整度假日'],
     ['https://images.unsplash.com/photo-1533669955142-6a73332af4db?auto=format&fit=crop&w=1400&q=82','卡塔海面 · 安达曼海'],
     ['https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1400&q=82','普吉老城与南洋色彩'],
@@ -2373,12 +2408,12 @@ body.exportModalOpen { overflow: hidden; }
 
   const todoItems = [
     { phase: '先锁定', title: '预订上海 ⇄ 曼谷国际机票', note: '确认行李额、退改规则和实际抵达时刻' },
-    { phase: '先锁定', title: '预订 UTP → HKT、HKT → BKK', note: '路线确定后再订第一段；回曼谷优先落地 BKK' },
+    { phase: '先锁定', title: '预订泰国境内机票与城际接驳', note: '比较 UTP 直飞与经 BKK 的总价；回曼谷优先落地 BKK' },
     { phase: '先锁定', title: '预订三城酒店', note: '同口径比较含税、早餐与可取消价格' },
     { phase: '提前准备', title: '购买泰国 eSIM / 电子卡', note: '确认手机支持 eSIM，保留安装二维码' },
     { phase: '提前准备', title: '购买旅行保险', note: '覆盖医疗、航班延误与行李问题' },
     { phase: '提前准备', title: '预订普吉机场接送与 SPA', note: '确认卡塔 / Kata Noi 接送范围；SPA 选择可取消时段' },
-    { phase: '提前准备', title: '预订重点门票', note: '真理圣殿、东芭乐园；大皇宫现场购票即可' },
+    { phase: '提前准备', title: '预订重点门票', note: '真理圣殿、Jim Thompson House；大皇宫现场购票即可' },
     { phase: '出发前 3 天', title: '填写 TDAC 电子入境卡', note: '只使用泰国移民局官方免费入口' },
     { phase: '出发前 3 天', title: '下载离线凭证', note: '机票、酒店、保险、接送与护照复印件' },
     { phase: '临出发', title: '准备支付方式与泰铢', note: '银行卡 + 移动支付 + 少量现金组合' },
@@ -2390,6 +2425,31 @@ body.exportModalOpen { overflow: hidden; }
     if (city === 'bangkok') return (outboundIndex === 2 ? 3 : 4) + (pattayaMode === 'skip' ? 1 : 0);
     if (city === 'pattaya') return pattayaMode === 'visit' ? 1 : 0;
     return 2;
+  }
+
+  const pattayaTransfers = {
+    'utp-direct': {
+      label: 'UTP 直飞',
+      detail: 'PG281 · 13:00–14:40',
+      domesticBudget: 1200,
+      transportBudget: 850
+    },
+    'bkk-bus': {
+      label: '大巴到 BKK 再飞',
+      detail: 'RRC 08:00 · ฿130 / 人',
+      domesticBudget: 800,
+      transportBudget: 800
+    },
+    'bkk-taxi': {
+      label: '打车到 BKK 再飞',
+      detail: '约 ฿1,199–1,500 / 车',
+      domesticBudget: 800,
+      transportBudget: 900
+    }
+  };
+
+  function selectedPattayaTransfer() {
+    return pattayaTransfers[pattayaTransferMode];
   }
 
   function configureConfirmedFlights() {
@@ -2475,17 +2535,33 @@ body.exportModalOpen { overflow: hidden; }
     if (copy) copy.textContent = '10.05 入住、10.07 返回曼谷；固定 2 晚，不订离岛团，只留酒店、海滩、SPA 与日落';
   }
 
+  function syncTransferControls() {
+    const compare = document.querySelector('.transferCompare');
+    if (!compare) return;
+    compare.hidden = pattayaMode !== 'visit';
+    compare.querySelectorAll('.transferOption').forEach(button => {
+      const active = button.dataset.transfer === pattayaTransferMode;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+      button.querySelector('i').textContent = active ? '✓ 已选' : '选择';
+    });
+    const note = compare.querySelector('.transferRecommendation');
+    if (note) note.textContent = travelers === 2
+      ? '两人同行建议默认打车到 BKK：比 UTP 直飞通常便宜，同时比大巴少一次酒店到车站的换乘。'
+      : '一人出行若优先省钱选大巴；若优先省时间选 UTP 直飞；打车到 BKK 的性价比会下降。';
+  }
+
   function syncTodoRoute() {
     const labels = [...document.querySelectorAll('.todoItem')];
     if (!labels.length) return;
     const visiting = pattayaMode === 'visit';
-    labels[1].querySelector('strong').textContent = visiting ? '预订 UTP → HKT、HKT → BKK' : '预订 BKK → HKT、HKT → BKK';
+    labels[1].querySelector('strong').textContent = visiting ? '预订芭提雅 → 普吉交通、HKT → BKK' : '预订 BKK → HKT、HKT → BKK';
     labels[1].querySelector('small').textContent = visiting
-      ? '先锁 10.05 PG281；再订 10.07 HKT → BKK'
+      ? `10.05 选择“${selectedPattayaTransfer().label}”；10.07 再飞回 BKK`
       : '10.05 从 BKK 直飞普吉；10.07 返回 BKK';
     labels[2].querySelector('strong').textContent = visiting ? '预订三城酒店' : '预订曼谷与普吉酒店';
     labels[6].querySelector('small').textContent = visiting
-      ? '真理圣殿、东芭乐园；大皇宫现场购票即可'
+      ? '真理圣殿、Jim Thompson House；大皇宫现场购票即可'
       : 'Jim Thompson House；大皇宫现场购票即可';
   }
 
@@ -2532,7 +2608,9 @@ body.exportModalOpen { overflow: hidden; }
     const routeNotes = [...document.querySelectorAll('.routeNote span')];
     if (routeNotes.length === 3) {
       routeNotes[0].textContent = visiting ? '10.04 曼谷 → 芭提雅 · 约 2–2.5h' : '10.04 曼谷加住第 3 晚';
-      routeNotes[1].textContent = visiting ? 'UTP → HKT · PG281 13:00–14:40' : 'BKK → HKT 直飞约 1h30m';
+      routeNotes[1].textContent = visiting
+        ? `10.05 ${selectedPattayaTransfer().label} · ${selectedPattayaTransfer().detail}`
+        : '10.05 BKK → HKT · 直飞约 1h30m';
       routeNotes[2].textContent = '10.07 普吉 → 曼谷 · 返程住 1 晚';
     }
     const routeRules = [...document.querySelectorAll('.routeRule strong')];
@@ -2547,7 +2625,7 @@ body.exportModalOpen { overflow: hidden; }
     if (modeButtons[1]) modeButtons[1].textContent = `不去 · 曼谷第 ${startsOct2 ? 3 : 4} 晚`;
     const movementLabels = {
       d3: '10.04 曼谷 → 芭提雅',
-      d5: visiting ? '10.05 芭提雅 → 普吉' : '10.05 曼谷 → 普吉',
+      d5: visiting ? `10.05 芭提雅 → 普吉 · ${selectedPattayaTransfer().label}` : '10.05 曼谷 → 普吉',
       d7: '10.07 普吉 → 曼谷',
       d8: '10.08 曼谷 → 上海'
     };
@@ -2578,6 +2656,7 @@ body.exportModalOpen { overflow: hidden; }
     if (weather) weather.textContent = visiting
       ? '普吉下雨 → SPA + 下午茶；芭提雅下雨 → 真理圣殿 + Terminal 21；曼谷暴雨 → 暹罗商圈 + Jim Thompson House。'
       : '普吉下雨 → SPA + 下午茶；曼谷暴雨 → 暹罗商圈 + Jim Thompson House + BACC。';
+    syncTransferControls();
     syncTodoRoute();
   }
 
@@ -2587,6 +2666,11 @@ body.exportModalOpen { overflow: hidden; }
       <section class="routeRefine" aria-label="路线优化与购物安排">
         <div class="routeRefineTop"><div><span>YOUR CHOICES</span><h3>先选路线，再看时间轴</h3><p>夜数已锁定；开关只切换是否去芭提雅，并同步甘特图、每日住宿、交通、预算与 PDF。</p></div><div class="routeRules"><div class="routeRule"><span>01</span><strong>曼谷前段：去芭提雅 2 晚 / 不去 3 晚</strong></div><div class="routeRule"><span>02</span><strong>芭提雅：可选 1 晚，10.04 移动</strong></div><div class="routeRule"><span>03</span><strong>普吉 2 晚 + 曼谷返程 1 晚</strong></div></div></div>
         <div class="pattayaModeBox"><div class="pattayaModeCopy"><strong>10.04 要不要去芭提雅？</strong><small></small></div><div class="pattayaModeToggle" role="group" aria-label="选择是否前往芭提雅"><button type="button" data-mode="visit">去芭提雅 · 1 晚</button><button type="button" data-mode="skip">不去 · 曼谷第 3 晚</button></div></div>
+        <div class="transferCompare"><div class="transferCompareHead"><strong>10.05 芭提雅 → 普吉，怎么走？</strong><span>价格为 2026.08.24 查询占位；低成本航司机票需另核对托运行李</span></div><div class="transferOptions" role="group" aria-label="选择芭提雅至普吉交通方案">
+          <button class="transferOption" type="button" data-transfer="utp-direct"><i>选择</i><span>最快 · 约 5–6 小时到酒店</span><strong>UTP 直飞普吉</strong><b>机票约 ฿3,500–4,800 / 人</b><small>芭提雅→UTP 接送约 ฿800–1,000 / 车；PG281 含 20kg 托运行李。</small></button>
+          <button class="transferOption" type="button" data-transfer="bkk-bus"><i>选择</i><span>最省钱 · 约 8–9 小时到酒店</span><strong>大巴到 BKK 再飞</strong><b>฿130 / 人 + 机票约 ฿1,000–1,700 / 人</b><small>另加酒店→北芭提雅车站接驳与托运行李；08:00 大巴约 10:00 到 BKK。</small></button>
+          <button class="transferOption" type="button" data-transfer="bkk-taxi"><i>选择</i><span>两人均衡 · 约 7–8 小时到酒店</span><strong>打车到 BKK 再飞</strong><b>฿1,199–1,500 / 车 + 机票约 ฿1,000–1,700 / 人</b><small>酒店门到机场，少一次换乘；下单时确认高速费、车型和托运行李。</small></button>
+        </div><p class="transferRecommendation"></p></div>
         <div class="phuketModeBox"><div class="phuketModeCopy"><strong>普吉方案已确定</strong><small></small></div><span class="confirmedChoice">✓ 2 晚纯度假 · 不出海</span></div>
         <div class="shoppingStops">
           <article class="shoppingStop"><span>10.02 · 曼谷</span><strong>ICONSIAM + SookSiam</strong><p>17:00 后到，逛泰国品牌、伴手礼和室内水上市场；营业至 22:00。</p><a href="https://www.google.com/maps/search/?api=1&query=ICONSIAM" target="_blank" rel="noreferrer">地图 ↗</a></article>
@@ -2603,6 +2687,13 @@ body.exportModalOpen { overflow: hidden; }
       applyDetailedSchedule();
       updateBudget();
     }));
+    document.querySelectorAll('.transferOption').forEach(button => button.addEventListener('click', () => {
+      pattayaTransferMode = button.dataset.transfer;
+      try { localStorage.setItem('thailandPattayaTransferMode', pattayaTransferMode); } catch {}
+      syncTransferControls();
+      applyDetailedSchedule();
+      updateBudget();
+    }));
     document.querySelector('.scheduleSection .sectionLead').textContent = '先选择是否去芭提雅，再看同步时间轴。默认夜数固定为曼谷 2 晚、芭提雅 1 晚、普吉 2 晚、曼谷 1 晚；不去芭提雅时前段曼谷改为 3 晚。';
     document.querySelectorAll('.ganttRow > strong')[4].textContent = '度假';
     document.querySelector('.budgetExcludes').textContent = '未计：酒吧消费、大额购物及上海机场交通；曼谷逛街建议另留 ¥800–1,500 / 人。';
@@ -2611,17 +2702,29 @@ body.exportModalOpen { overflow: hidden; }
     readyCards[3].querySelector('h3').textContent = '普吉只度假';
     readyCards[3].querySelector('p').textContent = '不预订皮皮岛或其他离岛团；只确认酒店、机场接送、SPA 与天气可取消规则。';
     const sources = document.querySelector('.sourceList');
+    const oldNongNooch = [...sources.querySelectorAll('a')].find(link => link.href.includes('nongnooch'));
+    if (oldNongNooch) {
+      oldNongNooch.href = 'https://www.airasia.com/flights/from-bangkok-bkk-to-phuket-hkt/';
+      oldNongNooch.querySelector('strong').textContent = 'BKK 至普吉公开价格参考';
+    }
+    const oldUtpSchedule = [...sources.querySelectorAll('a')].find(link => link.href.includes('flightsfrom.com/UTP-HKT'));
+    if (oldUtpSchedule) {
+      oldUtpSchedule.href = 'https://www.bangkokair.com/baggage-allowance';
+      oldUtpSchedule.querySelector('strong').textContent = '曼谷航空 20kg 行李政策';
+    }
     if (!sources.querySelector('[data-shopping-source]')) sources.insertAdjacentHTML('beforeend', `
       <a data-shopping-source href="https://www.iconsiam.com/th/directory/content-id-5cd6f180-e233-11e8-990c-75d7230f0d71" target="_blank" rel="noreferrer"><span>12</span><strong>ICONSIAM 官方营业时间</strong><i>↗</i></a>
       <a data-shopping-source href="https://www.terminal21.co.th/pattaya/en/home-en/" target="_blank" rel="noreferrer"><span>13</span><strong>Terminal 21 Pattaya 官方信息</strong><i>↗</i></a>
-      <a data-shopping-source href="https://www.nongnoochpattaya.com/en/beautiful-garden" target="_blank" rel="noreferrer"><span>14</span><strong>东芭乐园官方开放时间</strong><i>↗</i></a>
-      <a data-shopping-source href="https://www.utapao.com/apps/domestic.php" target="_blank" rel="noreferrer"><span>15</span><strong>乌塔堡机场国内航班时刻</strong><i>↗</i></a>
+      <a data-shopping-source href="https://airportpattayabus.com/airport-pattaya/" target="_blank" rel="noreferrer"><span>14</span><strong>RRC 芭提雅至 BKK 大巴票价与班次</strong><i>↗</i></a>
+      <a data-shopping-source href="https://www.pattaya-express.com/taxi-pattaya-bangkok-airport.aspx" target="_blank" rel="noreferrer"><span>15</span><strong>芭提雅至 BKK 私家车价格参考</strong><i>↗</i></a>
       <a data-shopping-source href="https://zbordirect.com/en/tools/schedule?arrival_city=HKT&departure_city=BKK" target="_blank" rel="noreferrer"><span>16</span><strong>曼谷至普吉 2026 年 10 月时刻</strong><i>↗</i></a>
-      <a data-shopping-source href="https://www.directflights.com/BKK-PVG" target="_blank" rel="noreferrer"><span>17</span><strong>FM854 曼谷至上海公开时刻</strong><i>↗</i></a>`);
-    document.querySelector('.statusStrip p').textContent = '行程于 2026 年 8 月 24 日更新：默认去程 TG663、回程 FM854；酒店与门票价格仍以最终预订页为准。';
+      <a data-shopping-source href="https://www.utapao.com/apps/domestic.php" target="_blank" rel="noreferrer"><span>17</span><strong>UTP 至普吉直飞时刻</strong><i>↗</i></a>
+      <a data-shopping-source href="https://www.directflights.com/BKK-PVG" target="_blank" rel="noreferrer"><span>18</span><strong>FM854 曼谷至上海公开时刻</strong><i>↗</i></a>`);
+    document.querySelector('.statusStrip p').textContent = '行程于 2026 年 8 月 24 日更新：默认去程 TG663、回程 FM854；芭提雅至普吉交通已加入含行李与接驳的价格比较。';
     document.querySelector('.sourceNote').textContent = '航班、酒店、门票与汇率均会变化；本页更新于 2026.08.24，不替代出票页与景点当天公告。';
     syncPhuketModeControls();
     syncPattayaModeControls();
+    syncTransferControls();
   }
 
   function applyDetailedSchedule() {
@@ -2680,7 +2783,7 @@ body.exportModalOpen { overflow: hidden; }
       planItem('11:00–12:15', 'Terminal 21 午餐 + 补给', '先吃饭、补饮用水与防晒；商场 11:00 开门。', 'shop'),
       planItem('12:30–15:00', '真理圣殿', '打车约 10–15 分钟｜日场约 ฿500｜建议 2–2.5 小时。'),
       planItem('15:20–17:30', 'Terminal 21 购物', '泰国品牌、药妆和伴手礼集中完成；不再跨到 Central。', 'shop'),
-      planItem('18:00 后', '入住、晚餐与早睡', '芭提雅只住这一晚；明早退房后去东芭和 UTP。', 'rest')
+      planItem('18:00 后', '入住、晚餐与早睡', '芭提雅只住这一晚；明早按已选交通方案前往 UTP 或 BKK。', 'rest')
     ], ['住宿：芭提雅第 1 晚（也是唯一一晚）', '移动：10.04 曼谷 → 芭提雅', '当日动线：曼谷酒店 → 芭提雅酒店 → Terminal 21 → 真理圣殿']);
     else setDayPlan(3, '不去芭提雅，曼谷连续住第 3 晚', [
       planItem('08:30–09:20', '慢早餐，不退房', '连续住同一家酒店，把城际移动时间省下来。', 'rest'),
@@ -2694,15 +2797,30 @@ body.exportModalOpen { overflow: hidden; }
     const arrivalClose = villaStay
       ? planItem('18:00 后', '别墅入住、日落与酒店晚餐', '住 Impiana / The Shore 就留在酒店，把房价换成真正的度假时间。', 'rest')
       : planItem('18:00 后', '卡塔入住 + 海边晚餐', '只散步吃饭，Kata Night Market 留到明晚。', 'rest');
-    if (visiting) setDayPlan(4, '东芭之后，从 UTP 直飞普吉', [
-      planItem('07:00–07:30', '退房，专车到东芭乐园', '预约“酒店→东芭→UTP”一台车；贵重物品随身携带。'),
-      planItem('08:00–10:15', '东芭乐园 Nong Nooch', '官方 08:00 开门｜约 2 小时｜只走植物园主线。'),
-      planItem('10:15–11:00', '东芭 → U-Tapao', '车程约 35–45 分钟；到机场后直接值机。'),
-      planItem('11:00–12:20', '值机 + 机场午餐', '为国内航班留约 2 小时；小机场餐饮选择有限。'),
-      planItem('13:00–14:40', '曼谷航空 PG281 · UTP → HKT', '乌塔堡机场当前公布为每日直飞；购买前再次核对 10.05。'),
+    if (visiting && pattayaTransferMode === 'utp-direct') setDayPlan(4, '从 UTP 直飞：最快，但机票较贵', [
+      planItem('08:30–09:30', '慢早餐、退房', '上午不再塞景点，给机场转场留足余量。', 'rest'),
+      planItem('10:00–11:00', '芭提雅酒店 → UTP', '预约接送约 ฿800–1,000 / 车；常见车程 45–60 分钟。'),
+      planItem('11:00–12:20', '值机 + 机场午餐', '曼谷航空国内航班建议提前 1.5–2 小时；PG281 含 20kg 托运行李。'),
+      planItem('13:00–14:40', '曼谷航空 PG281 · UTP → HKT', '当前季节表覆盖 10.05；出票前再次确认库存和含税总价。'),
       planItem('15:15–17:00', 'HKT → 卡塔 / Kata Noi', '机场接送提前预订；雨天和高峰预留至 90 分钟。'),
       arrivalClose
-    ], ['当日动线：酒店 → 东芭 → UTP → HKT → 卡塔', '关键航班：PG281 13:00–14:40', '普吉第 1 晚：不安排老城或远距离商场']);
+    ], ['总价参考：机票 ฿3,500–4,800 / 人 + UTP 接送 ฿800–1,000 / 车', '当日动线：芭提雅酒店 → UTP → HKT → 卡塔', '优势：约 5–6 小时到普吉酒店']);
+    else if (visiting && pattayaTransferMode === 'bkk-bus') setDayPlan(4, '坐大巴到 BKK：最省钱', [
+      planItem('06:45–07:15', '退房 → 北芭提雅车站', '酒店叫 Grab / Bolt；建议 07:30 前完成大巴报到。'),
+      planItem('08:00–约 10:00', 'RRC 大巴 · 芭提雅 → BKK', '官方票价 ฿130 / 人｜约 2 小时｜需提前订票并核对 20kg 行李规则。'),
+      planItem('10:00–11:30', 'BKK 国内出发层', '下车后直接办理值机、托运和午餐；不要再进曼谷市区。'),
+      planItem('目标 12:30–14:00', 'BKK → HKT 直飞', '公开低价约 ฿1,000–1,700 / 人；低成本航司另加托运行李。'),
+      planItem('落地后约 90 分钟', 'HKT → 卡塔 / Kata Noi', '机场接送提前预订；雨天和高峰预留至 90 分钟。'),
+      arrivalClose
+    ], ['总价参考：大巴 ฿130 / 人 + 机票 ฿1,000–1,700 / 人 + 行李', '当日动线：酒店 → 北芭提雅车站 → BKK → HKT → 卡塔', '代价：约 8–9 小时、换乘最多']);
+    else if (visiting) setDayPlan(4, '打车到 BKK：两人同行最均衡', [
+      planItem('07:15–08:00', '早餐、退房', '提前预约固定价车辆，确认车型、行李空间和高速费。'),
+      planItem('08:00–约 10:00', '芭提雅酒店 → BKK', '私家车约 ฿1,199–1,500 / 车；堵车时按 2.5 小时预留。'),
+      planItem('10:00–11:30', '值机 + 机场午餐', '直接到国内出发层；比大巴少一次酒店到车站的换乘。'),
+      planItem('目标 12:30–14:00', 'BKK → HKT 直飞', '公开低价约 ฿1,000–1,700 / 人；购买时把托运行李加入总价。'),
+      planItem('落地后约 90 分钟', 'HKT → 卡塔 / Kata Noi', '机场接送提前预订；雨天和高峰预留至 90 分钟。'),
+      arrivalClose
+    ], ['两人总价参考：打车 ฿1,199–1,500 / 车 + 两张机票 + 行李', '当日动线：芭提雅酒店 → BKK → HKT → 卡塔', '结论：通常比 UTP 直飞每人省约 ¥300–600']);
     else setDayPlan(4, '从曼谷直接飞到卡塔', [
       planItem('08:30–09:30', '慢早餐', '最后检查护照与国内航班；大件行李收好。', 'rest'),
       planItem('09:30–10:15', '退房', '不再安排景点；如酒店可延迟退房也不必使用。'),
@@ -2922,6 +3040,9 @@ body.exportModalOpen { overflow: hidden; }
       routeStyle: pattayaMode === 'visit'
         ? `曼谷 ${firstBangkokNights} 晚 → 芭提雅 1 晚 → 普吉 2 晚 → 曼谷 1 晚`
         : `曼谷 ${firstBangkokNights} 晚 → 普吉 2 晚 → 曼谷 1 晚`,
+      transferStyle: pattayaMode === 'visit'
+        ? `10.05 ${selectedPattayaTransfer().label} · ${selectedPattayaTransfer().detail}`
+        : '10.05 BKK → HKT 直飞',
       phuketStyle: '普吉 2 晚纯度假·不出海',
       total: document.querySelector('.budgetTotal strong').textContent,
       range: document.querySelector('.budgetTotal small').textContent
@@ -2942,7 +3063,7 @@ body.exportModalOpen { overflow: hidden; }
       <div><span>RETURN</span><strong>${state.returning.name}</strong><small>${state.returning.date} · ${state.returning.time}</small></div>
       <div><span>STAYS</span><strong>${state.hotels.map(item => item[1]).join(' / ')}</strong><small>${state.hotels.map(item => `${item[0]} ${item[2]}`).join(' · ')}</small></div>
       <div><span>ESTIMATED BUDGET</span><strong>${state.total} / 人</strong><small>${state.range}</small></div>
-      <div><span>TRAVEL STYLE</span><strong>${state.routeStyle} · ${state.phuketStyle}</strong><small>仅保留已选航班与酒店</small></div>`;
+      <div><span>TRAVEL STYLE</span><strong>${state.routeStyle} · ${state.phuketStyle}</strong><small>${state.transferStyle}</small></div>`;
   }
 
   function updateExportStateViews() {
@@ -2955,7 +3076,7 @@ body.exportModalOpen { overflow: hidden; }
       picks.innerHTML = `
         <div class="exportPick"><span>去程航班</span><strong>${state.outbound.name}</strong><small>${state.outbound.date} · ${state.outbound.time}<br>${state.outbound.route}</small></div>
         <div class="exportPick"><span>回程航班</span><strong>${state.returning.name}</strong><small>${state.returning.date} · ${state.returning.time}<br>${state.returning.route}</small></div>
-        <div class="exportPick exportHotels"><span>住宿选择 · ${state.routeStyle} · ${state.phuketStyle}</span><ul>${state.hotels.map(item => `<li><b>${item[0]} · ${item[2]}</b>${item[1]}</li>`).join('')}</ul></div>`;
+        <div class="exportPick exportHotels"><span>住宿选择 · ${state.routeStyle} · ${state.phuketStyle}<br>交通：${state.transferStyle}</span><ul>${state.hotels.map(item => `<li><b>${item[0]} · ${item[2]}</b>${item[1]}</li>`).join('')}</ul></div>`;
     }
     const budget = document.querySelector('.exportBudgetLine');
     if (budget) budget.innerHTML = `<span>${state.people}<br>${state.range}</span><strong>${state.total} / 人</strong>`;
@@ -3091,9 +3212,12 @@ body.exportModalOpen { overflow: hidden; }
   function updateBudget() {
     const international = 3800 + outboundDeltas[outboundIndex] + returnDeltas[returnIndex];
     const hotel = Math.round(hotelRoomTotal() / (travelers === 2 ? 2 : 1));
-    const domesticFlights = 800;
-    const activities = 900 + (pattayaMode === 'visit' ? 250 : 0);
-    const transport = pattayaMode === 'visit' ? 900 : 650;
+    const transfer = selectedPattayaTransfer();
+    const domesticFlights = pattayaMode === 'visit' ? transfer.domesticBudget : 800;
+    const activities = 900 + (pattayaMode === 'visit' ? 100 : 0);
+    const transport = pattayaMode !== 'visit'
+      ? 650
+      : transfer.transportBudget + ((pattayaTransferMode === 'utp-direct' || pattayaTransferMode === 'bkk-taxi') && travelers === 1 ? 100 : 0);
     const dining = 1150;
     const essentials = 250;
     const total = international + domesticFlights + hotel + activities + transport + dining + essentials;
@@ -3104,14 +3228,20 @@ body.exportModalOpen { overflow: hidden; }
     rows[0].querySelector('b').textContent = yuan(international);
     rows[0].querySelector('i').style.width = (international / total * 100) + '%';
     rows[1].querySelector('b').textContent = yuan(domesticFlights);
+    rows[1].querySelector('span').textContent = pattayaMode === 'visit' && pattayaTransferMode === 'utp-direct'
+      ? 'UTP → HKT + HKT → BKK'
+      : 'BKK → HKT + HKT → BKK';
     rows[1].querySelector('i').style.width = (domesticFlights / total * 100) + '%';
     rows[2].querySelector('span').textContent = outboundIndex === 2 ? '6 晚住宿' : '7 晚住宿';
     rows[2].querySelector('b').textContent = yuan(hotel);
     rows[2].querySelector('i').style.width = (hotel / total * 100) + '%';
-    rows[3].querySelector('span').textContent = pattayaMode === 'visit' ? '门票 / 东芭 / SPA' : '门票 / SPA';
+    rows[3].querySelector('span').textContent = pattayaMode === 'visit' ? '门票 / 真理圣殿 / SPA' : '门票 / SPA';
     rows[3].querySelector('b').textContent = yuan(activities);
     rows[3].querySelector('i').style.width = (activities / total * 100) + '%';
     rows[4].querySelector('b').textContent = yuan(transport);
+    rows[4].querySelector('span').textContent = pattayaMode === 'visit'
+      ? `市内交通 + ${selectedPattayaTransfer().label}`
+      : '城际与市内交通';
     rows[4].querySelector('i').style.width = (transport / total * 100) + '%';
     rows[5].querySelector('b').textContent = yuan(dining);
     rows[5].querySelector('i').style.width = (dining / total * 100) + '%';
@@ -3150,6 +3280,7 @@ body.exportModalOpen { overflow: hidden; }
     travelerButtons.forEach(item => item.classList.remove('active'));
     button.classList.add('active');
     travelers = index === 0 ? 2 : 1;
+    syncTransferControls();
     updateBudget();
   }));
 
@@ -3165,6 +3296,10 @@ body.exportModalOpen { overflow: hidden; }
   try {
     const savedPattayaMode = localStorage.getItem('thailandPattayaMode');
     if (savedPattayaMode === 'visit' || savedPattayaMode === 'skip') pattayaMode = savedPattayaMode;
+  } catch {}
+  try {
+    const savedTransferMode = localStorage.getItem('thailandPattayaTransferMode');
+    if (pattayaTransfers[savedTransferMode]) pattayaTransferMode = savedTransferMode;
   } catch {}
   configureConfirmedFlights();
   renderDayPreviews();
